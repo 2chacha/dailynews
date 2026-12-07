@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴스 클리핑 · 2026-12-07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f4ef; --card:#fbfaf6; --ink:#1d1c1a; --muted:#726d64; --faint:#948e83;
+    --line:#e5e1d7; --rule:#d7d2c6; --accent:#0f5f57; --accent-soft:rgba(15,95,87,.10);
+    --serif:"Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;
+    --sans:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --paper:#141311; --card:#1c1b17; --ink:#e9e6df; --muted:#a49e92; --faint:#867e71;
+      --line:#2a2822; --rule:#332f28; --accent:#5bb9ac; --accent-soft:rgba(91,185,172,.14); }
+  }
+  :root[data-theme="light"]{
+    --paper:#f5f4ef; --card:#fbfaf6; --ink:#1d1c1a; --muted:#726d64; --faint:#948e83;
+    --line:#e5e1d7; --rule:#d7d2c6; --accent:#0f5f57; --accent-soft:rgba(15,95,87,.10);
+  }
+  :root[data-theme="dark"]{
+    --paper:#141311; --card:#1c1b17; --ink:#e9e6df; --muted:#a49e92; --faint:#867e71;
+    --line:#2a2822; --rule:#332f28; --accent:#5bb9ac; --accent-soft:rgba(91,185,172,.14);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none!important; } }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 20px 72px; }
+  a{ color:var(--accent); }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+  .masthead{ text-align:center; padding:46px 0 20px; border-bottom:3px double var(--rule); }
+  .kicker{ margin:0; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .nameplate{ margin:.22em 0 .14em; font-family:var(--serif); font-weight:800; color:var(--ink);
+    font-size:clamp(2.1rem,6vw,2.9rem); letter-spacing:-.01em; }
+  .dateline{ margin:0; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .archive-link{ display:inline-block; margin-top:14px; font-size:.8rem; color:var(--accent);
+    text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 15px;
+    transition:background .15s,border-color .15s; }
+  .archive-link:hover{ background:var(--accent-soft); border-color:var(--accent); }
+
+  .summary{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px;
+    padding:16px 2px; border-bottom:1px solid var(--line); }
+  .figs{ display:flex; gap:26px; }
+  .fig{ display:flex; flex-direction:column; line-height:1.05; }
+  .fig .n{ font-family:var(--serif); font-size:1.55rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .fig .l{ font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); margin-top:4px; }
+  .topsrc{ margin:0 0 0 auto; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .topsrc-l{ color:var(--faint); margin-right:6px; }
+
+  .deptnav{ position:sticky; top:0; z-index:5; display:flex; gap:4px; flex-wrap:wrap;
+    padding:10px 0; margin-bottom:6px; background:var(--paper); border-bottom:1px solid var(--line); }
+  .deptnav a{ font-size:.82rem; color:var(--muted); text-decoration:none; padding:4px 11px;
+    border-radius:999px; white-space:nowrap; transition:background .15s,color .15s; }
+  .deptnav a:hover{ color:var(--ink); background:var(--accent-soft); }
+  .deptnav a b{ color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; margin-left:3px; }
+
+  .dept{ margin-top:36px; scroll-margin-top:58px; }
+  .dept-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    margin:0 0 4px; padding-bottom:9px; border-bottom:2px solid var(--ink); }
+  .dept-name{ font-family:var(--serif); font-size:1.4rem; font-weight:700; color:var(--ink); }
+  .dept-count{ font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .stories{ list-style:none; margin:0; padding:0; }
+  .story{ padding:16px 0; border-top:1px solid var(--line); }
+  .stories .story:first-child{ border-top:none; }
+  .s-title{ display:block; font-family:var(--serif); font-size:1.14rem; font-weight:700;
+    line-height:1.38; color:var(--ink); text-decoration:none; text-wrap:balance; transition:color .15s; }
+  .s-title:hover{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .s-meta{ margin:6px 0 0; font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .s-src{ color:var(--muted); font-weight:600; }
+  .s-kw{ color:var(--faint); }
+  .s-dot{ color:var(--faint); margin:0 7px; }
+  .s-media{ color:var(--accent); font-weight:600; }
+  .s-single{ color:var(--faint); font-style:italic; }
+  .s-desc{ margin:7px 0 0; font-size:.875rem; color:var(--muted); line-height:1.6; }
+  .outlets{ margin-top:9px; display:flex; flex-wrap:wrap; gap:5px; }
+  .outlet{ font-size:.72rem; color:var(--muted); text-decoration:none; border:1px solid var(--line);
+    border-radius:6px; padding:3px 9px; transition:color .12s,border-color .12s,background .12s; }
+  .outlet:hover{ color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .empty{ color:var(--faint); font-size:.9rem; padding:8px 0; }
+
+  footer{ margin-top:54px; padding-top:18px; border-top:3px double var(--rule);
+    color:var(--faint); font-size:.76rem; line-height:1.65; }
+  footer p{ margin:0 0 6px; }
+  footer strong{ color:var(--muted); }
+  footer .gen{ font-variant-numeric:tabular-nums; }
+
+  @media (max-width:560px){
+    .summary{ gap:12px 18px; } .figs{ gap:18px; }
+    .topsrc{ margin:6px 0 0; width:100%; }
+    .deptnav{ overflow-x:auto; flex-wrap:nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="kicker">출판·유통 시장 데일리 브리프</p>
+    <h1 class="nameplate">뉴스 클리핑</h1>
+    <p class="dateline">2026년 12월 7일 월요일 · 최근 24시간 12/06 09:09–12/07 09:09 KST</p>
+    <a class="archive-link" href="index.html">지난 리포트 아카이브 →</a>
+  </header>
+
+  <div class="summary">
+    <div class="figs">
+      <div class="fig"><span class="n">18</span><span class="l">총 기사</span></div>
+      <div class="fig"><span class="n">5</span><span class="l">다중매체</span></div>
+      <div class="fig"><span class="n">13</span><span class="l">단일 출처</span></div>
+      <div class="fig"><span class="n">4</span><span class="l">분야</span></div>
+    </div>
+    <p class="topsrc"><span class="topsrc-l">많이 다룬 매체</span>newsdream.kr 1 · 아시아경제 1 · kwnews.co.kr 1 · kbmaeil.com 1 · sidae.com 1</p>
+  </div>
+
+  <nav class="deptnav" aria-label="분야 바로가기"><a href="#g0">출판 <b>5</b></a><a href="#g1">리테일 업계 <b>10</b></a><a href="#g2">경쟁사 <b>1</b></a><a href="#g3">자사·주주사 <b>2</b></a></nav>
+
+  <main>
+    <section id="g0" class="dept">
+      <h2 class="dept-head"><span class="dept-name">출판</span><span class="dept-count">5건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="http://www.newsdream.kr/news/articleView.html?idxno=123756" target="_blank" rel="noopener noreferrer">버거킹, &#x27;2026 대한민국광고대상&#x27; 인쇄·출판물 부문 금상 수상</a>
+          <p class="s-meta"><span class="s-src">newsdream.kr</span><span class="s-dot">·</span><time>12/07 09:06</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">버거킹은 ‘아침식사 됩니다’ 캠페인으로 한국광고총연합회 주최 ‘2026 대한민국광고대상’ 인쇄·출판물 부문 금상을 받았다고 7일 밝혔다.수상작은 한국인에게 친숙한 동네 백반집의 간판과 메뉴판 양식을 재해석해 버거킹의 아침 메뉴 판매 사실을 직관적으로 전달한 점이 특징이다.기존 패스트푸드 업계의 전형적인 신제품 설명 방식에서 벗어나 일상적인 식당 홍보물 형태를 차용했다.시각 디자인에는 전통 백…</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://view.asiae.co.kr/article/2026120701305386211" target="_blank" rel="noopener noreferrer">스크롤 넘어 책장으로…세계로 간 웹툰의 현지화</a>
+          <p class="s-meta"><span class="s-src">아시아경제</span><span class="s-dot">·</span><time>12/07 08:00</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">웹툰이 세계 각국으로 확산하지만, 한국식 제작·유통 방식만으로는 해외 시장을 공략하기 어렵다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.kwnews.co.kr/article/20261206500284" target="_blank" rel="noopener noreferrer">인생을 증거하기 위해 책을 썼다…이주여성 기록집 ‘안녕, 나의 집 나...</a>
+          <p class="s-meta"><span class="s-src">kwnews.co.kr</span><span class="s-dot">·</span><time>12/07 00:08</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">도내 이주여성들이 자신의 삶을 직접 기록한 책 ‘안녕, 나의 집 나의 꿈’ 출판기념회가 지난 4일 춘천 문화예술 대안공간 ‘올훼의땅’에서 열렸다. 이 책에는 ‘이주여성’이라는 하나의 이름으로 묶여 온 이들이 저마다 품어 온 다채롭고 복잡한 삶의 서사가 담겼다. 이날 행</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.kbmaeil.com/article/20261206500245" target="_blank" rel="noopener noreferrer">경산 문학인들, 문학의 향기로 초겨울을 물들이다</a>
+          <p class="s-meta"><span class="s-src">kbmaeil.com</span><span class="s-dot">·</span><time>12/06 16:12</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">초겨울의 포근한 날씨 속에 경산 문학인들이 한자리에 모여 창작의 결실을 나누고 문학적 소통과 화합의 시간을 가졌다. 한국문인협회 경산지부(회장 박기윤)는 최근 경산시새마을회 4층 대회의실에서 회원과 시민 등 70여명이 참석한 가운데 동인지 ‘경산문학’ 제42집과 ‘문학</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.sidae.com/article/2026120609591364549" target="_blank" rel="noopener noreferrer">제지 빅3, &#x27;독자 가격결정&#x27; 명령 8개월 만에 줄인상</a>
+          <p class="s-meta"><span class="s-src">sidae.com</span><span class="s-dot">·</span><time>12/06 13:44</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">국내 3대 제지업체인 한솔제지, 무림페이퍼, 한국제지가 연말·연초에 일반 인쇄용지 가격을 잇따라 인상한다. 공정거래위원회(공정위)가 인쇄용지 가격담합에 가담한 제지업체들에 독자적인 가격 재결정을 명령한 지 약 8개월 만이다. 제지업계는 원재료 가격 상승과 수익성 악화로 인상이 불가피하다는 입장이지만 출판·인쇄업계는 담합에 따른 피해가 해소되지 않은 상황에서 추가 인상은 받아들이기 어렵다며 반…</p>
+          <div class="outlets"><a class="outlet" href="https://www.sidae.com/article/2026120609591364549" target="_blank" rel="noopener noreferrer">sidae.com</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBkZEFPclp2RXY5VHNGOHpZZXI0aHBlc1h2SEVQclg3Qmk3bHhkUVJBN0xoVEZza2lwMzVxbmVqanBsdGp2TlVQeTZoWHIzalE?oc=5" target="_blank" rel="noopener noreferrer">뉴스N연합</a></div>
+        </li>
+        </ol>
+    </section>
+    <section id="g1" class="dept">
+      <h2 class="dept-head"><span class="dept-name">리테일 업계</span><span class="dept-count">10건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9tTGV3Sk5rbkhUQkdwOV8yOFhhYUJ1WGhKT1NYN3dwS2JsMnZ6VFN1cm9GcUNrTngtN3VBLUxTUUZ4NTNjNHdaYk5Pcm0?oc=5" target="_blank" rel="noopener noreferrer">신세계백화점 센텀시티, ‘무한도전’ 출격…부산 상권 선점</a>
+          <p class="s-meta"><span class="s-src">테넌트뉴스</span><span class="s-dot">·</span><time>12/07 08:49</time><span class="s-dot">·</span><span class="s-kw">신세계백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiowJBVV95cUxQSjZMZ3BBeFJ5cmVuamVLalZJMWNVRHdzdHQ1QTdvUDN0ZE1rNlZ4eGRSaEJyRGlaaWp3LUVZcmQyVmMzN3VHRU11M0xpY1U1NEw1SWllVG9CZVVwZm9GZk9kUzVsLWlNN3ZTR0ZqVEk1TkJ2Rks4WkZPV1pFeXRMZy13MTBxYktVN2g3QjM2NFcxS1lhSWE3Z0VuRjdpTXhsZk9EYVdLS2x1VzIxU0VPOERqY3hqeG1iUFg0Ymk5TE5BMjVNRjBjNWwwZzdyRlhVYXZ6eE5tTXQ1R2R4WXI3dTRTejY1ZENfRkUxMjJZS25XRGJiM2ozOS1iTVBuME5UYlkycl9ycXJIcWlrc2pVbGMxNU9aT2pqd2tyeWMzYXB2cUU?oc=5" target="_blank" rel="noopener noreferrer">엘포인트 앱서 롯데백화점 쇼핑…이달 말까지 결제액 2% 적립</a>
+          <p class="s-meta"><span class="s-src">데일리안</span><span class="s-dot">·</span><time>12/07 08:16</time><span class="s-dot">·</span><span class="s-kw">롯데백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE9OTzhGc0lFLVdWY1hLYzNCZmdFTThEV0pJTHdhVWV0WUphcDdnTWNUSTZTcndDTFMySDNaOUFJRHFlQUk1bGlDRlV6Nkw2dUNHaWVTYUpITlBUbU5TTFA5anpKcw?oc=5" target="_blank" rel="noopener noreferrer">올리브영·다이소, 블랙프라이데이 특수에 결제액 동반 성장</a>
+          <p class="s-meta"><span class="s-src">코스모닝</span><span class="s-dot">·</span><time>12/07 08:07</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.yna.co.kr/view/AKR20261205001600030?input=1195m" target="_blank" rel="noopener noreferrer">외형 키운 CU vs 내실 다진 GS25…편의점 업계 1위 경쟁 치열</a>
+          <p class="s-meta"><span class="s-src">연합뉴스</span><span class="s-dot">·</span><time>12/07 06:07</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">(서울=연합뉴스) 정수연 기자 = 국내 편의점 업계의 &#x27;양강&#x27;인 CU와 GS25가 업계 1위 자리를 두고 &#x27;외형 확장&#x27;과 &#x27;내실 효율화&#x27;라는 정...</p>
+          <div class="outlets"><a class="outlet" href="https://www.yna.co.kr/view/AKR20261205001600030?input=1195m" target="_blank" rel="noopener noreferrer">연합뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE1vUktKSnp5Rnd0LXBPRUd5eV9rVWZhNDdvYkhNV1pNNnNmeU1uOG9VQkNxUEFwcm1CN0pCei1BMDFlZWtwai1EazdDc05sRDRIWEE?oc=5" target="_blank" rel="noopener noreferrer">매일경제 마켓</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.news1.kr/industry/distribution/6377609" target="_blank" rel="noopener noreferrer">롯데멤버스 엘포인트앱 &#x27;롯데백화점&#x27; 탭 신설…계열사 시너지 강화</a>
+          <p class="s-meta"><span class="s-src">뉴스1</span><span class="s-dot">·</span><time>12/07 06:00</time><span class="s-dot">·</span><span class="s-kw">롯데백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">그룹 통합 허브 기능 강화…롯데백화점몰 쇼핑 연계 롯데멤버스는 엘포인트 앱의 기존 &#x27;쇼핑&#x27; 탭을 전면 개편한 &#x27;롯데백화점&#x27; 탭을 선보였다고 7일 밝혔다.이번 개편은 이달 3월 진행한 엘포인트 앱 리뉴얼의 일환이다 …</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9lSXdUWEFLX2o3M1Q0NldnVDNNdkdkWmxfbkJxZlhxM1pvVzljMFFUY1l6Ym5YRXA2OXRXWW92cloydmc?oc=5" target="_blank" rel="noopener noreferrer">1억 9000만 건의 구매 데이터가 고른 K-뷰티 1위들 — 2026 올리브영 어워즈 분석</a>
+          <p class="s-meta"><span class="s-src">한국공공정책신문</span><span class="s-dot">·</span><time>12/07 05:16</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">1억9000만건이 가른 보습 경쟁 2026년 12월, 1억 9000만 건의 구매 기록이 한 해 K-뷰티의 승자를 가렸다. CJ올리브영이 12회를 맞은 2026 올리브영 어워즈에서 38개 카테고리 158개 제품을 선정했다는 사실은 단순한 연말 순위 발표보다 무겁다. 토리든의 다이브인 저분자 히알루론산 세럼, 달바의 퍼스트 스프레이 세럼 펩타이드, 아스토라 아</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://sports.donga.com/economy/article/all/20261206/135148428/1" target="_blank" rel="noopener noreferrer">현대백화점-국세청, ‘K-술’ 판로 확대 나서</a>
+          <p class="s-meta"><span class="s-src">동아일보</span><span class="s-dot">·</span><time>12/06 19:30</time><span class="s-dot">·</span><span class="s-kw">현대백화점</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">[스포츠동아 정정욱 기자] 현대백화점이 국세청과 손잡고 국내 중소 주류 브랜드의 판로 확대 지원에 나선다.최근 서울 여의도 소재 더현대 서울에서 국세청과 ‘K-주류 산업 육성 및 글로벌 경쟁력 강화’를 위한 업무협약을 체결했다. 국세청 주관 우수 주류 선발 대회인 …</p>
+          <div class="outlets"><a class="outlet" href="https://sports.donga.com/economy/article/all/20261206/135148428/1" target="_blank" rel="noopener noreferrer">동아일보</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1RTlNndHlkVDktcFFwd1FzRTNyUGJqMnc2UHFaakpFbkJ5TGNHcldlMUtBc3EzS1RBQnpPMGtSTHFfZU5qaHh0MTRaWTdsNm4telBHQlFoTXFsNmt0SUlucWpuTkgtbWU5Q1dhTUFCR290WHM?oc=5" target="_blank" rel="noopener noreferrer">스포츠동아</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFB5YWhqY3dQZFZQcU1mQmp1VDhwSk1lZXZxSWJSNGVDb0Jua2tpR0JRU3p2TlRQOXNYWDBpUlcwUHVZWDE0SVJLT3N0RElta1E3QVltemFkcDhHUXA2MUQ5WkVXblAtcHN6?oc=5" target="_blank" rel="noopener noreferrer">롯데백화점, 잠실 롯데월드몰에 보드게임 체험 공간 운영</a>
+          <p class="s-meta"><span class="s-src">한국NGO신문</span><span class="s-dot">·</span><time>12/06 18:54</time><span class="s-dot">·</span><span class="s-kw">롯데백화점</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFB5YWhqY3dQZFZQcU1mQmp1VDhwSk1lZXZxSWJSNGVDb0Jua2tpR0JRU3p2TlRQOXNYWDBpUlcwUHVZWDE0SVJLT3N0RElta1E3QVltemFkcDhHUXA2MUQ5WkVXblAtcHN6?oc=5" target="_blank" rel="noopener noreferrer">한국NGO신문</a><a class="outlet" href="https://www.ngonews.kr/news/articleView.html?idxno=245250" target="_blank" rel="noopener noreferrer">ngonews.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.mt.co.kr/living/2026/12/07/2026120610431916995" target="_blank" rel="noopener noreferrer">&quot;VIP 혜택 선물한다&quot;...신세계백화점, &#x27;기프트카드&#x27;로 차별화</a>
+          <p class="s-meta"><span class="s-src">머니투데이</span><span class="s-dot">·</span><time>12/06 13:19</time><span class="s-dot">·</span><span class="s-kw">신세계백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">신세계백화점이 VIP 전용 큐레이션 플랫폼 &#x27;더 쇼케이스&#x27;를 통해 &#x27;신세계 기프트카드&#x27; 스페셜 패키지를 출시했다고 6일 밝혔다. 신세계 기프트카드는 충전된 금액만큼 신세계백화점 내 브랜드 매장에서 현금처럼 사용할 수 있는 선불형 카드다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxPU2d6SnBKSWxIVjJGc0xOTEFoR19tNFVwMjA5endSbXZVN3RtVk5laGM2NXdoRXA5MTUzUG51dC1NcFVoUWdlWG9xOGFVb2E1TEl3SFZVaW9SUFcxOE1VNEpIU1J4cFRRNmpJdGJoWWt1cTdoaGdLZE1lUHlOM0FmQ0hn?oc=5" target="_blank" rel="noopener noreferrer">日 트렌드 성지 오모테산도에 들어선 더현대…&quot;서울이 도쿄보다 힙해요&quot;[르포]</a>
+          <p class="s-meta"><span class="s-src">스포탈코리아</span><span class="s-dot">·</span><time>12/06 12:00</time><span class="s-dot">·</span><span class="s-kw">더현대</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        </ol>
+    </section>
+    <section id="g2" class="dept">
+      <h2 class="dept-head"><span class="dept-name">경쟁사</span><span class="dept-count">1건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://www.vegannews.co.kr/news/article.html?no=417347" target="_blank" rel="noopener noreferrer">12월 6일 예스24 출첵퀴즈 정답은 ‘달빛’</a>
+          <p class="s-meta"><span class="s-src">vegannews.co.kr</span><span class="s-dot">·</span><time>12/06 14:08</time><span class="s-dot">·</span><span class="s-kw">예스24</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">12월 6일 예스24 출첵퀴즈 정답은 ‘달빛’이다. 이날 문항은 소설 제목 ‘안개 속 ○○서점’의 빈칸에 들어갈 두 글자를 물었다. ◆ 책 제목에서 찾는 두 글자 예스24 도서 정보에 따르면 낮잠 작가가 쓰고 클랩북스가 펴낸 소설의 제목은 ‘안개 속 달빛서점’이다. 문항은 제목 전체가 아니라 빈칸에 들어갈 말만 묻고 있어 ‘달빛’이 답이다. 이 답은 6일</p>
+        </li>
+        </ol>
+    </section>
+    <section id="g3" class="dept">
+      <h2 class="dept-head"><span class="dept-name">자사·주주사</span><span class="dept-count">2건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBlNmRfNE9LVlNZY250NzhKcmtINnV5bUhUdmx3WnR2ejJ0QjJUeFBaUXFybWFlZzdKWThBWVltcXVQcE1scG1mZmpaQ0phcUE?oc=5" target="_blank" rel="noopener noreferrer">[교보운용 홀로서기] 악사 떼고 교보생명 품으로…인사·재무·전략 모두 장악</a>
+          <p class="s-meta"><span class="s-src">딜사이트</span><span class="s-dot">·</span><time>12/07 06:20</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">교보생명이 지난 8월 약 1075억원을 투입해 악사(AXA) 측 지분 50%를 인수하며 교보자산운용의 단독 주주가 되었습니다. 이에 따라 경영전략실을 신설하고 교보생명 출신 인사를 실장으로 선임하여 인사, 재무, 경영전략 기능을 통합 관리하도록 조직을 재편했습니다. 이는 금융지주회사 전환 추진과 그룹 지배구조 재편을 위해 주요 계열사에 대한 경영관리 체계를 정비하는 과정의 일환입니다.</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBlNmRfNE9LVlNZY250NzhKcmtINnV5bUhUdmx3WnR2ejJ0QjJUeFBaUXFybWFlZzdKWThBWVltcXVQcE1scG1mZmpaQ0phcUE?oc=5" target="_blank" rel="noopener noreferrer">딜사이트</a><a class="outlet" href="https://dealsite.co.kr/articles/174097" target="_blank" rel="noopener noreferrer">dealsite.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE05VjBUMnppS0hRYzlGdUpZNEktaDB1Z1AwV2NQdFFMQi1VanpVWWZRdnNnYzR2akdUVVRwZHNILVpLbzEyVkhOQ1BRajNMRWVVeEdxNTNGQjY5WTRLaDQwclBjVEZSeVlfSEE4?oc=5" target="_blank" rel="noopener noreferrer">교보교육재단, ‘제25기 교보생명 희망다솜 장학생’ 선발</a>
+          <p class="s-meta"><span class="s-src">보험신보</span><span class="s-dot">·</span><time>12/07 00:00</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>본 리포트의 제목·링크·보도시각·출처는 모두 <strong>네이버 뉴스 검색 API · 구글뉴스 RSS</strong>의 원본 데이터이며, 각 기사 <b>요약</b>은 원문 페이지가 제공하는 대표 설명(메타 요약)을 그대로 가져온 것입니다 — 별도의 생성형 요약은 없습니다. 동일 사실을 여러 매체가 보도하면 대표 1건으로 통합해 <b>N개 매체</b> 수와 언론사별 링크 버튼으로 표시했고, 한 매체만 보도한 건은 <b>단일 출처</b>로 표기했습니다.</p>
+    <p class="gen">수집 28건 → 통합 18건 · 제외 442건 · 생성 2026-12-07 09:09 KST</p>
+  </footer>
+</div>
+</body>
+</html>
