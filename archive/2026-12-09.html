@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴스 클리핑 · 2026-12-09</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f4ef; --card:#fbfaf6; --ink:#1d1c1a; --muted:#726d64; --faint:#948e83;
+    --line:#e5e1d7; --rule:#d7d2c6; --accent:#0f5f57; --accent-soft:rgba(15,95,87,.10);
+    --serif:"Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;
+    --sans:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --paper:#141311; --card:#1c1b17; --ink:#e9e6df; --muted:#a49e92; --faint:#867e71;
+      --line:#2a2822; --rule:#332f28; --accent:#5bb9ac; --accent-soft:rgba(91,185,172,.14); }
+  }
+  :root[data-theme="light"]{
+    --paper:#f5f4ef; --card:#fbfaf6; --ink:#1d1c1a; --muted:#726d64; --faint:#948e83;
+    --line:#e5e1d7; --rule:#d7d2c6; --accent:#0f5f57; --accent-soft:rgba(15,95,87,.10);
+  }
+  :root[data-theme="dark"]{
+    --paper:#141311; --card:#1c1b17; --ink:#e9e6df; --muted:#a49e92; --faint:#867e71;
+    --line:#2a2822; --rule:#332f28; --accent:#5bb9ac; --accent-soft:rgba(91,185,172,.14);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none!important; } }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 20px 72px; }
+  a{ color:var(--accent); }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+  .masthead{ text-align:center; padding:46px 0 20px; border-bottom:3px double var(--rule); }
+  .kicker{ margin:0; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .nameplate{ margin:.22em 0 .14em; font-family:var(--serif); font-weight:800; color:var(--ink);
+    font-size:clamp(2.1rem,6vw,2.9rem); letter-spacing:-.01em; }
+  .dateline{ margin:0; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .archive-link{ display:inline-block; margin-top:14px; font-size:.8rem; color:var(--accent);
+    text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 15px;
+    transition:background .15s,border-color .15s; }
+  .archive-link:hover{ background:var(--accent-soft); border-color:var(--accent); }
+
+  .summary{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px;
+    padding:16px 2px; border-bottom:1px solid var(--line); }
+  .figs{ display:flex; gap:26px; }
+  .fig{ display:flex; flex-direction:column; line-height:1.05; }
+  .fig .n{ font-family:var(--serif); font-size:1.55rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .fig .l{ font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); margin-top:4px; }
+  .topsrc{ margin:0 0 0 auto; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .topsrc-l{ color:var(--faint); margin-right:6px; }
+
+  .deptnav{ position:sticky; top:0; z-index:5; display:flex; gap:4px; flex-wrap:wrap;
+    padding:10px 0; margin-bottom:6px; background:var(--paper); border-bottom:1px solid var(--line); }
+  .deptnav a{ font-size:.82rem; color:var(--muted); text-decoration:none; padding:4px 11px;
+    border-radius:999px; white-space:nowrap; transition:background .15s,color .15s; }
+  .deptnav a:hover{ color:var(--ink); background:var(--accent-soft); }
+  .deptnav a b{ color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; margin-left:3px; }
+
+  .dept{ margin-top:36px; scroll-margin-top:58px; }
+  .dept-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    margin:0 0 4px; padding-bottom:9px; border-bottom:2px solid var(--ink); }
+  .dept-name{ font-family:var(--serif); font-size:1.4rem; font-weight:700; color:var(--ink); }
+  .dept-count{ font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .stories{ list-style:none; margin:0; padding:0; }
+  .story{ padding:16px 0; border-top:1px solid var(--line); }
+  .stories .story:first-child{ border-top:none; }
+  .s-title{ display:block; font-family:var(--serif); font-size:1.14rem; font-weight:700;
+    line-height:1.38; color:var(--ink); text-decoration:none; text-wrap:balance; transition:color .15s; }
+  .s-title:hover{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .s-meta{ margin:6px 0 0; font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .s-src{ color:var(--muted); font-weight:600; }
+  .s-kw{ color:var(--faint); }
+  .s-dot{ color:var(--faint); margin:0 7px; }
+  .s-media{ color:var(--accent); font-weight:600; }
+  .s-single{ color:var(--faint); font-style:italic; }
+  .s-desc{ margin:7px 0 0; font-size:.875rem; color:var(--muted); line-height:1.6; }
+  .outlets{ margin-top:9px; display:flex; flex-wrap:wrap; gap:5px; }
+  .outlet{ font-size:.72rem; color:var(--muted); text-decoration:none; border:1px solid var(--line);
+    border-radius:6px; padding:3px 9px; transition:color .12s,border-color .12s,background .12s; }
+  .outlet:hover{ color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .empty{ color:var(--faint); font-size:.9rem; padding:8px 0; }
+
+  footer{ margin-top:54px; padding-top:18px; border-top:3px double var(--rule);
+    color:var(--faint); font-size:.76rem; line-height:1.65; }
+  footer p{ margin:0 0 6px; }
+  footer strong{ color:var(--muted); }
+  footer .gen{ font-variant-numeric:tabular-nums; }
+
+  @media (max-width:560px){
+    .summary{ gap:12px 18px; } .figs{ gap:18px; }
+    .topsrc{ margin:6px 0 0; width:100%; }
+    .deptnav{ overflow-x:auto; flex-wrap:nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="kicker">출판·유통 시장 데일리 브리프</p>
+    <h1 class="nameplate">뉴스 클리핑</h1>
+    <p class="dateline">2026년 12월 9일 수요일 · 최근 24시간 12/08 09:04–12/09 09:04 KST</p>
+    <a class="archive-link" href="index.html">지난 리포트 아카이브 →</a>
+  </header>
+
+  <div class="summary">
+    <div class="figs">
+      <div class="fig"><span class="n">31</span><span class="l">총 기사</span></div>
+      <div class="fig"><span class="n">9</span><span class="l">다중매체</span></div>
+      <div class="fig"><span class="n">22</span><span class="l">단일 출처</span></div>
+      <div class="fig"><span class="n">4</span><span class="l">분야</span></div>
+    </div>
+    <p class="topsrc"><span class="topsrc-l">많이 다룬 매체</span>뉴스1 3 · 한겨레 2 · 파이낸셜뉴스 2 · 조선일보 1 · korea.kr 1</p>
+  </div>
+
+  <nav class="deptnav" aria-label="분야 바로가기"><a href="#g0">출판 <b>12</b></a><a href="#g1">리테일 업계 <b>9</b></a><a href="#g2">경쟁사 <b>4</b></a><a href="#g3">자사·주주사 <b>6</b></a></nav>
+
+  <main>
+    <section id="g0" class="dept">
+      <h2 class="dept-head"><span class="dept-name">출판</span><span class="dept-count">12건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://biz.chosun.com/industry/business-venture/2026/12/09/XIUY5PZX2JF4VCT3HXX4TWEQZI/?utm_source=naver&amp;utm_medium=original&amp;utm_campaign=biz" target="_blank" rel="noopener noreferrer">[스타트UP] K웹툰·웹소설 수백 편 제작…해외 시장 노리는 북극여우</a>
+          <p class="s-meta"><span class="s-src">조선일보</span><span class="s-dot">·</span><time>12/09 06:01</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">경기 레벨업 프로그램 참여 기업 이수지 북극여우 대표 웹툰, 웹소설 제작하고 드라마, 게임으로 IP 확장 “수세기가 지나도 독자가 좋아할 수 있는 이야기를 웹툰, 웹소설로 제작합니다.” 이수지 북극여우 대표는 지난 2일 조선비즈와 서면 인터뷰에서 이렇게 밝혔다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.hani.co.kr/arti/society/labor/1291141.html" target="_blank" rel="noopener noreferrer">[단독] AI로 ‘딸깍 번역’하고 가짜 번역자까지…저자도 몰랐다</a>
+          <p class="s-meta"><span class="s-src">한겨레</span><span class="s-dot">·</span><time>12/09 05:02</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">인문·사회과학 출판사 글항아리가 최근 출간한 ‘분열하는 미국’의 영어 원문 전체를 인공지능(AI)으로 번역하고, 허위 경력의 가짜 번역가를 내세운 것으로 확인됐다. 인공지능을 활용한 ‘딸깍 출판’이 출판 노동의 토대를 흔든다는 우려가 나오는 가운데 중견 출판사의 ‘딸깍</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.korea.kr/news/reporterView.do?newsId=148977322&amp;call_from=naver_news" target="_blank" rel="noopener noreferrer">&#x27;웹툰&#x27;·&#x27;웹소설&#x27;, 이제 국립중앙도서관이 납본으로 보존</a>
+          <p class="s-meta"><span class="s-src">korea.kr</span><span class="s-dot">·</span><time>12/08 18:28</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">며칠 전, 예전에 즐겨보던 웹툰이 생각나 오랜만에 연재처를 찾았다. 그런데 연재처가 서비스를 종료했다는 뜻밖의 소식을 접했다. 내 돈을 주고 구매했는데도 다시 볼 수 없 - 정책브리핑 | 뉴스 | 국민이 말하는 정책</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.fnnews.com/news/202612081812409845" target="_blank" rel="noopener noreferrer">샌드위치 값에 커피… 빵 사니 책갈피도 주네</a>
+          <p class="s-meta"><span class="s-src">파이낸셜뉴스</span><span class="s-dot">·</span><time>12/08 18:14</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">고물가로 소비자들의 가격 민감도가 높아지면서 편의점업계가 상품에 다양한 혜택을 더하는 &#x27;더하기 마케팅&#x27;을 강화하고 있다. 단순히 상품 가격을 낮추는 데 그치지 않고 함께 즐길 수 있는 상품을 무료로 제공해 소비자들의 비용 부담을 낮추는 방식이다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.ajunews.com/view/20261208111930162" target="_blank" rel="noopener noreferrer">소설·철학 전성시대…지식 아닌 &#x27;지혜&#x27; 찾는다</a>
+          <p class="s-meta"><span class="s-src">아주경제</span><span class="s-dot">·</span><time>12/08 12:56</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">클릭 한 번이면 지식을 찾을 수 있는 인공지능(AI) 시대, 독자들은 책에서 지식보다 지혜를 찾고 있다. 주요 대형 서점의 올해 종합 베스트셀러 10위권을 소설과...</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.hankyung.com/article/2026120864367" target="_blank" rel="noopener noreferrer">&#x27;해리포터&#x27; 출판사, 앤트로픽서 1.9조 받는다…122억 1차 지급</a>
+          <p class="s-meta"><span class="s-src">한국경제</span><span class="s-dot">·</span><time>12/08 12:40</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">&#x27;해리포터&#x27; 출판사, 앤트로픽서 1.9조 받는다…122억 1차 지급, 김소연 기자, 국제</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.hani.co.kr/arti/culture/book/1291006.html" target="_blank" rel="noopener noreferrer">“책 정가의 30배”…출협, AI 학습용 도서 거래 플랫폼 14일 문 연다</a>
+          <p class="s-meta"><span class="s-src">한겨레</span><span class="s-dot">·</span><time>12/08 12:20</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">인공지능(AI) 기업의 도서 무단 이용 논란이 이어지는 가운데, 학습용 도서를 공식적으로 거래할 수 있는 플랫폼이 국내에서 14일 문을 연다. 대한출판문화협회(출협)는 거래 가격의 가이드라인으로 책 정가의 30배 수준을 제시할 예정이다. 출협은 인공지능 학습용 도서 거</p>
+          <div class="outlets"><a class="outlet" href="https://www.hani.co.kr/arti/culture/book/1291006.html" target="_blank" rel="noopener noreferrer">한겨레</a><a class="outlet" href="https://www.segye.com/newsView/20261208513894?OutUrl=naver" target="_blank" rel="noopener noreferrer">세계일보</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="http://www.econonews.co.kr/news/articleView.html?idxno=448314" target="_blank" rel="noopener noreferrer">영풍문고, &#x27;2026 올해의 책&#x27; 선정…9개 분야 연말 결산</a>
+          <p class="s-meta"><span class="s-src">econonews.co.kr</span><span class="s-dot">·</span><time>12/08 10:58</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">[이코노뉴스=조희제 기자] 영풍문고는 올해 독자들의 관심을 받은 분야별 도서를 선정하고 한 해의 독서문화와 주요 흐름을 분석한 연말 결산 프로젝트 ‘2026 영풍어워즈’를 발표했다고 8일 밝혔다.어워즈에서는 소설·에세이·교양·인문·자연·경제경영·취미·아동·처세 등 총 9개 분야에서 각각 한 권씩 올해의 책을 선정했다.영풍문고는 올해 독서문화의 주요 흐름으로 ▲AI(인공지능) 시대, 다시 고전…</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.nocutnews.co.kr/news/6618481?utm_source=naver&amp;utm_medium=article&amp;utm_campaign=20261208101347" target="_blank" rel="noopener noreferrer">웹툰 속 세상이 현실로…3만명 몰린 축제, 사업 상담 2000건</a>
+          <p class="s-meta"><span class="s-src">노컷뉴스</span><span class="s-dot">·</span><time>12/08 10:14</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">인기 웹툰 속 학교와 등장인물들이 현실 공간으로 나왔다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.koreaittimes.com/news/articleView.html?idxno=159879" target="_blank" rel="noopener noreferrer">LG유플러스, 강남 복합문화공간서 청년 작가들 조명… AI·미디어아트 한...</a>
+          <p class="s-meta"><span class="s-src">koreaittimes.com</span><span class="s-dot">·</span><time>12/08 09:44</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">서울 강남역 인근에 청년 예술가들의 실험적인 작품을 한자리에서 만날 수 있는 전시 공간이 마련됐다. 인공지능(AI) 영상부터 관람객의 움직임으로 완성되는 미디어아트, 독립 출판물과 도예 작품까지 다양한 장르를 아우른다. 통신사가 운영하는 복합문화공간을 신진 작가들의 전시 무대로 활용해 예술과 기술을 접목한 고객 경험을 확대하려는 시도다.LG유플러스는 강남역 인근 복합문화공간 ‘U+일상비일상의…</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://biz.sbs.co.kr/article_hub/20000351375?division=NAVER" target="_blank" rel="noopener noreferrer">일주일에 한 번은 웹툰 본다…이용률 72.7%, 유료 결제도 증가</a>
+          <p class="s-meta"><span class="s-src">SBS</span><span class="s-dot">·</span><time>12/08 09:24</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">[한국콘텐츠진흥원 홈페이지 갈무리]국민 10~69세의 72.7%가 일주일에 한 번 이상 웹툰을 보는 것으로 나타났습니다. 지난해보다 이용률이 12%포인트 높아졌으며, 유료 결제 경험도 증가했습니다.한국콘텐츠진흥원이 오늘(8일) 공개한 &#x27;2026 만화 산업백서&#x27;에 따르면 주 1회 이상 웹툰을 본다는 응답자는 72.7%로 지난해 60.7%…</p>
+          <div class="outlets"><a class="outlet" href="https://biz.sbs.co.kr/article_hub/20000351375?division=NAVER" target="_blank" rel="noopener noreferrer">SBS</a><a class="outlet" href="https://www.ppss.kr/news/articleView.html?idxno=325411" target="_blank" rel="noopener noreferrer">ppss.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.econovill.com/news/articleView.html?idxno=759927" target="_blank" rel="noopener noreferrer">LG유플러스 &quot;청년 작가의 무대는 강남역&quot; 틈에서 두 번째 기획전 연다</a>
+          <p class="s-meta"><span class="s-src">econovill.com</span><span class="s-dot">·</span><time>12/08 09:18</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">LG유플러스가 8일 서울 강남역 참여형 아트 플랫폼 ‘U+일상비일상의틈’(이하 틈)에서 청년 아티스트들의 다양한 시선과 가능성을 조명하는 두 번째 전시 〈영 프레임즈(YOUNG FRAMES)〉를 연다고 밝혔다. 틈은 문화예술과 AI 기술을 결합한 공간이다.전시는 2027년 2월 5일까지 열린다. ‘서로 다른 프레임으로 세상을 여는 영 아티스트’를 주제로 인공지능(AI) 영상과 사운드 미디어아…</p>
+          <div class="outlets"><a class="outlet" href="https://www.econovill.com/news/articleView.html?idxno=759927" target="_blank" rel="noopener noreferrer">econovill.com</a><a class="outlet" href="https://www.sentv.co.kr/article/view/sentv202612080079" target="_blank" rel="noopener noreferrer">sentv.co.kr</a></div>
+        </li>
+        </ol>
+    </section>
+    <section id="g1" class="dept">
+      <h2 class="dept-head"><span class="dept-name">리테일 업계</span><span class="dept-count">9건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://www.news1.kr/industry/distribution/6380512" target="_blank" rel="noopener noreferrer">GS25, 셰프 협업 상품 2000만 개 돌파…연말 홈파티 공략</a>
+          <p class="s-meta"><span class="s-src">뉴스1</span><span class="s-dot">·</span><time>12/09 08:32</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-media">4개 매체</span></p>
+          <p class="s-desc">흑백요리사 출연 셰프와 협업 상품 60여 종 선봬 GS리테일(007070)이 운영하는 편의점 GS25는 셰프 협업 상품 누적 판매량이 출시 약 2년 만에 2000만 개를 넘어섰다고 9일 밝혔다.GS25는 2024 …</p>
+          <div class="outlets"><a class="outlet" href="https://www.news1.kr/industry/distribution/6380512" target="_blank" rel="noopener noreferrer">뉴스1</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5uTXlQOTZ5VjJ3UmQyMUk0em1IR2FmNDQ5SUtfdEFtcVVoaC1xYWt3WDZNbUFUaFdzeHhkX2FDQ3dadV92OHB0WWdMV0hyOGdVUEFtaXJfYU45SlVySWpBVHZmcld0QQ?oc=5" target="_blank" rel="noopener noreferrer">싱글리스트</a><a class="outlet" href="https://www.newsis.com/view/NISX20261209_0003901187" target="_blank" rel="noopener noreferrer">뉴시스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBkX1pVc3JJb1RrTU5IYlNaYUpWS2FHNHhHTV9xa2NxQUtwdUNuWFB2ZzNlMVZKNkxNZUdwa1Jfc3dVeWRGTjBtc1FCXzNqbDZkRGd3QkhaTEZzaUxRM2tn?oc=5" target="_blank" rel="noopener noreferrer">뉴스와이어</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQOTRqbDl6WnpKSzMxaTJubGVOY0tRbnNPRi1XUWRrNFVEc3VJcEhSRXZmdEpvcW1ZbzA5R2NPbnhQWThGSWFVMEJXQl9nQVoydDljR2VRakQxYnFjOHhUeC1odzlpTmVlYjA4WFo2ei03N0ZWem5yRFZRb1k1VksyeHBHaXNJLUY1VEZtUkZXWUMyRjF4U1E?oc=5" target="_blank" rel="noopener noreferrer">GS25, 셰프 협업 상품 2000만개 돌파</a>
+          <p class="s-meta"><span class="s-src">데일리바이트</span><span class="s-dot">·</span><time>12/09 08:07</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">GS25의 셰프 협업 상품 누적 판매가 2000만개를 넘어섰으며, 에드워드 리와 협업한 간편식 2종도 출시됩니다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE94M1hmN3RMWERpallGc2xWc1NPdFVPRXZseU1qTkw5Si1YTjhXZTdGbUI0NWRsR3Q3WTlTallUbWw4Rk1KeHZTblZ0RXhHZ1JuaHl1ZDF1b1U3QQ?oc=5" target="_blank" rel="noopener noreferrer">올리브영 장바구니에 상품 하나 담으면 벌어지는 일</a>
+          <p class="s-meta"><span class="s-src">요즘IT</span><span class="s-dot">·</span><time>12/08 21:23</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">휴대폰으로 상품을 장바구니에 담을 때, 그 상품이 어디서 출발하는지 생각해 본 적 있으신가요? 짧은 확인 과정 뒤에서는 물류센터와 매장의 재고, 프로모션 조건, 배송 방식이 동시에 맞물려 있어야 하죠. 올리브영이 연 첫 테크 컨퍼런스 &#x27;define:OMNI&#x27; 현장을 보니, 장바구니·카탈로그·물류 세 세션 모두 온·오프라인 데이터를 하나로 모으는 유니파이드 커머스(Unified Commerce…</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE14eFNhNHJrT3F3alF5aWVoUlZrQ2h6cnRRc1k4bXBNQjJOcEN5UWVtcFBJVFZqc1MxMm9ZTnhkbXlpeDJsMjFkYkRmdWcxU2paMlFlRVU1N1dVakdHRDJRUlZDTngycVRhdG5v0gFwQVVfeXFMTm5XVlljVFZYdEZyTmpWNHNIV2FKV1JsTnVEOWRwRzFEb1lvM0ZHenZnNDRkZXY4Z1lPcU53RDFDNlNnaDlmcm9qaGN3RC1ZbVVwYjlBajlQalRVQ283cmVmdk5la2xBRW8yRWQ2Y0hxbg?oc=5" target="_blank" rel="noopener noreferrer">&#x27;벌써 442억원&#x27; 뮷즈 매출 역대급…더현대 손잡고 외국 노린다</a>
+          <p class="s-meta"><span class="s-src">머니투데이</span><span class="s-dot">·</span><time>12/08 16:20</time><span class="s-dot">·</span><span class="s-kw">더현대</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">뮷즈를 운영하는 박물관문화재단은 유통 채널을 다양화해 외국 고객 유입을 늘린다는 목표다. 재단은 행사가 단순히 새 상품을 공개하는 데 그치지 않고 뮷즈 판매 확대와 우리 전통문화를 알리기 위해 마련됐다고 설명했다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE12M0t6UVphTWliM05rbW9aY1BzNjJSeE0tWlhYdmJ2RlJqbHNTTUFnMFBCZVpwR0JjNTZaT2lOYWZsbUo3TlhTMUM5U2xKNkhHcFNKR3F3?oc=5" target="_blank" rel="noopener noreferrer">캄보디아 점포 늘리는 이마트24…GS25 가세에 선점 효과 시험대</a>
+          <p class="s-meta"><span class="s-src">지디넷코리아</span><span class="s-dot">·</span><time>12/08 16:12</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1mUUJaY1FSV191MkFmS2s2a3dyOElJelF5ajNtR2VveHh1U01VRzVhcEcwS0NpOXFzZDNfMzEtX1M3eFpGdHhNdWhyT1MtdGFDRWZkRERDTkFoSHpPU3hvZXFiUTZXOUJ0OHI0aw?oc=5" target="_blank" rel="noopener noreferrer">[굿모닝! 8일 유통가 소식] GS25·코웨이·배민·파리바게뜨·이랜드리테일·창고43</a>
+          <p class="s-meta"><span class="s-src">굿모닝경제</span><span class="s-dot">·</span><time>12/08 11:30</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.news1.kr/photos/8252533" target="_blank" rel="noopener noreferrer">신세계백화점, ‘홀리데이 마켓’ 운영</a>
+          <p class="s-meta"><span class="s-src">뉴스1</span><span class="s-dot">·</span><time>12/08 11:05</time><span class="s-dot">·</span><span class="s-kw">신세계백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">(서울=뉴스1) = 8일 서울 강남구 신세계백화점 강남점 홀리데이 마켓에서 모델들이 제품을 소개하고 있다.신세계백화점은 연말까지 전국 4개 점포에서 ‘홀리데이 마켓’을 운영한다.오 …</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.news1.kr/photos/8252532" target="_blank" rel="noopener noreferrer">&#x27;크리스마스 준비는 신세계백화점 홀리데이 마켓에서&#x27;</a>
+          <p class="s-meta"><span class="s-src">뉴스1</span><span class="s-dot">·</span><time>12/08 11:05</time><span class="s-dot">·</span><span class="s-kw">신세계백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">(서울=뉴스1) = 8일 서울 강남구 신세계백화점 강남점 홀리데이 마켓에서 모델들이 제품을 소개하고 있다.신세계백화점은 연말까지 전국 4개 점포에서 ‘홀리데이 마켓’을 운영한다.오 …</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMicEFVX3lxTFA4OURfT2NxcFJaRWZsT2J6dW5Kd0dYbzFmSXVSMmtjczF5ZFIyWklrR2c5U3E0TnVuRmxyTzdNdUFYNWhWQll5NktqM0lndmlWZEdZeFpzZWlXYmFPUUFWT2t4a2dHVDZNQXJOdVlTVGTSAXRBVV95cUxPSjJ5YXJWeHhScFVoam4yblZxMHdzQ1ZwWVpVRmZaNkRsdWJiZ1REdDFiMjlwSlFHcWlNN19ILVdDcHVVbzQ1VFdJNHYzeF9HVDBTNXdLQ0ZKNFp0aDQwWUtxdENyTjR2MHBMd21LakpqeXB1dg?oc=5" target="_blank" rel="noopener noreferrer">수도권 넘어 대전·부산까지 연말 시즌 공간 확장…신세계백화점, 전국 4개 점포서 ‘홀리데이 마켓’ 전개</a>
+          <p class="s-meta"><span class="s-src">더페어</span><span class="s-dot">·</span><time>12/08 10:20</time><span class="s-dot">·</span><span class="s-kw">신세계백화점</span><span class="s-dot">·</span><span class="s-media">4개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTFA4OURfT2NxcFJaRWZsT2J6dW5Kd0dYbzFmSXVSMmtjczF5ZFIyWklrR2c5U3E0TnVuRmxyTzdNdUFYNWhWQll5NktqM0lndmlWZEdZeFpzZWlXYmFPUUFWT2t4a2dHVDZNQXJOdVlTVGTSAXRBVV95cUxPSjJ5YXJWeHhScFVoam4yblZxMHdzQ1ZwWVpVRmZaNkRsdWJiZ1REdDFiMjlwSlFHcWlNN19ILVdDcHVVbzQ1VFdJNHYzeF9HVDBTNXdLQ0ZKNFp0aDQwWUtxdENyTjR2MHBMd21LakpqeXB1dg?oc=5" target="_blank" rel="noopener noreferrer">더페어</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE84cnRaQ09LNkU1eTlNUVQyX2V5a2taQ09fNlpPQ3l0TGNFUFpyNG1yNVM4RTZxc0xMTjZyVjBhZEllRDFxUnNNWFpVN3lVOS02T1cwTjR1a3M3cGFhZ0ZhZ3BERFk?oc=5" target="_blank" rel="noopener noreferrer">매일일보</a><a class="outlet" href="https://news.google.com/rss/articles/CBMifEFVX3lxTE4tT0ladVZ0aU9LOGtqMjBRSEZaY2ZlT3pMYWI1dXg2dGZ6Mmh2NWpxbjEtRjFRUFZlNmROUERuR3JBaEl5Vm90UHhpS1pFQnJwb1Bxemg3UkhNelZXX25qZzVoXzlyTnZxdXZpLVRQY1VhV1JRNWxHdDBtT3k?oc=5" target="_blank" rel="noopener noreferrer">빅데이터뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE90YXMwZlQyYlF3cjNPb1hsRGVkUE9VR1JHVnA3MURlS1RNODVnLXg4ZVRYNkhpTmdPcE9OcW5USV9ZR2MxSzd6VUI4TE82S2FSaE04WDZrVmdoZUpCZjRmbExJZ2R0OUNuM0Rhdmhn?oc=5" target="_blank" rel="noopener noreferrer">투어코리아</a></div>
+        </li>
+        </ol>
+    </section>
+    <section id="g2" class="dept">
+      <h2 class="dept-head"><span class="dept-name">경쟁사</span><span class="dept-count">4건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1yaWtWMkxNSXlGd3p0aUJmSXRIZndyUzlKakRBdW1WUFZHVWpNUGhHVWI0OEFXMWZERnNtRmVoTk5GX3VzcU5rMlJlbENfVmR5aENxYV93WGV4djlCRHhsaWdBYU9fWkF1SWc?oc=5" target="_blank" rel="noopener noreferrer">음료 패키지에 독서 혜택까지… 링티제로·밀리의서재 특별한 만남</a>
+          <p class="s-meta"><span class="s-src">금강일보</span><span class="s-dot">·</span><time>12/09 04:10</time><span class="s-dot">·</span><span class="s-kw">밀리의서재</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiSkFVX3lxTFBvUF93T1hLcEgybjE4OWFPYkV4RkpnYXhHSzVkZ0pfdnRRTWpEUkk2OHZMdV84WUEzZnRsWEFqUDJGS0MxQVpBV0l3?oc=5" target="_blank" rel="noopener noreferrer">알라딘 ‘2026 올해의 책’ 1위에 무라카미 하루키 《가호》 선정… 신예 작가 3인방 2~4위 돌풍</a>
+          <p class="s-meta"><span class="s-src">뉴스N연합</span><span class="s-dot">·</span><time>12/08 16:57</time><span class="s-dot">·</span><span class="s-kw">알라딘</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">‘2026 올해의 책’ 1위에 오른 무라카미 하루키 작 ‘가호’ 표지 [사진제공=알라딘][JNN뉴스=서울=김대현 기자]인터넷 서점 ‘알라딘’이 독자 투표로 선정한 ‘2026 올해의 책’ 1위에 무라카미 하루키 작 ‘가호’가 선정됐다. 알라딘은 지난달 5일부터 이달 4일까지 한달 간 총 37만4,268명의 독자가 참여한 투표 결과를 발표했다. 이번 후보 도서</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiSkFVX3lxTFBvUF93T1hLcEgybjE4OWFPYkV4RkpnYXhHSzVkZ0pfdnRRTWpEUkk2OHZMdV84WUEzZnRsWEFqUDJGS0MxQVpBV0l3?oc=5" target="_blank" rel="noopener noreferrer">뉴스N연합</a><a class="outlet" href="https://www.woodkorea.co.kr/news/articleView.html?idxno=93078" target="_blank" rel="noopener noreferrer">woodkorea.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE5Mdm9ZWDFMVEtjVkNWSUladTNPQU93djJ0U05fT2RTQkdwdlk3Y2o4VGRHdHNPNnAwQWR6NWZqRlZMTnF4Qlh1NHhXb2tRcVBmS3pR?oc=5" target="_blank" rel="noopener noreferrer">강동훈 『잘 안 들리기 시작했다면』, 교보문고, 예스24, 알라딘 베스트셀러에 올라</a>
+          <p class="s-meta"><span class="s-src">유스연합</span><span class="s-dot">·</span><time>12/08 12:38</time><span class="s-dot">·</span><span class="s-kw">알라딘</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">사진 설명: 『잘 안 들리기 시작했다면』과 저자 강동훈 대표. 사진=하나히어링하나히어링 운영사 오디스랩 강동훈 대표가 쓴 『잘 안 들리기 시작했다면』(비타북스)이 교보문고, 예스24, 알라딘 세 온라인 서점에서 베스트셀러에 올랐다.『잘 안 들리기 시작했다면』은 말소리가 예전 같지 않은 사람과 그 가족을 위한 책이다.부제</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE5Mdm9ZWDFMVEtjVkNWSUladTNPQU93djJ0U05fT2RTQkdwdlk3Y2o4VGRHdHNPNnAwQWR6NWZqRlZMTnF4Qlh1NHhXb2tRcVBmS3pR?oc=5" target="_blank" rel="noopener noreferrer">유스연합</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiQ0FVX3lxTE50WF8zVENiUEM3RWdldUI1UUpJT1YwSXd5aGlwUHhOcjA2bUFhMm5ZRGplLVl6VkE4aEFoWmdOdDVycHc?oc=5" target="_blank" rel="noopener noreferrer">한국공공정책신문</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.ilyoseoul.co.kr/news/articleView.html?idxno=526150" target="_blank" rel="noopener noreferrer">영풍문고, 올해의 책 9권 선정... &#x27;AI 시대 다시 주목받는 고전과 철학&#x27;</a>
+          <p class="s-meta"><span class="s-src">ilyoseoul.co.kr</span><span class="s-dot">·</span><time>12/08 10:18</time><span class="s-dot">·</span><span class="s-kw">영풍문고</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">[일요서울] 영풍문고가 한 해의 독서 문화와 시대적 흐름을 돌아보는 연말 결산 프로젝트 ‘2026 영풍어워즈’를 통해 올해의 책 9권을 발표했다. 인공지능(AI) 시대의 고전 회귀부터 기본기를 중시하는 실용적 독서와 일상에서 즐기는 독서까지 올해의 독서 트렌드를 소개하고 새해 주목할 만한 기대 도서도 함께 공개했다.영풍문고는 올해를 마무리하며 독자들의 사랑과 공감을 얻은 ‘2026 올해의 책…</p>
+        </li>
+        </ol>
+    </section>
+    <section id="g3" class="dept">
+      <h2 class="dept-head"><span class="dept-name">자사·주주사</span><span class="dept-count">6건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9qUnpzZHhmZk1XZ2NBV0dRMHdsNjVZNXN3VXJ6dlBzS1ZvX0ZqR3VmdXc3NGdsS0RMTzR4dkdMZ3ZTZkxFeTZUTDFCQ0d6ZElrcVAwZFRJTUY2OVF5TVh0cWJxSXNraU5YSEp3?oc=5" target="_blank" rel="noopener noreferrer">[빅데이터로본다] 생명보험 2026년 12월 브랜드평판... 1위 교보생명, 2위 미래에셋생명, 3위 삼성생명</a>
+          <p class="s-meta"><span class="s-src">일간투데이</span><span class="s-dot">·</span><time>12/09 04:19</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-media">3개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9qUnpzZHhmZk1XZ2NBV0dRMHdsNjVZNXN3VXJ6dlBzS1ZvX0ZqR3VmdXc3NGdsS0RMTzR4dkdMZ3ZTZkxFeTZUTDFCQ0d6ZElrcVAwZFRJTUY2OVF5TVh0cWJxSXNraU5YSEp3?oc=5" target="_blank" rel="noopener noreferrer">일간투데이</a><a class="outlet" href="https://news.google.com/rss/articles/CBMifEFVX3lxTFB4c2hYaFpqSHRiZVJ3VVJXWTk2RXgxSDRXX2ZyenhWRkVBV2Z4ZF9WT3JYWk55SWlSU1BDd1JxQmlpVnh0Skl4X3lVZm12X2oxdWZQSTlMUzNwUHprdGhRSlRGMG9LVEU3a3ZWeDVhYUtjUm9KRHRmaENkcWU?oc=5" target="_blank" rel="noopener noreferrer">빅데이터뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBSN1NvWlk4cWY3amNuQ295WGpJY25aQ0h5Q1NwUU52VTliRG11bmN4dG1qcV8xTHltYmxnMjJQS1Z0MUJFM3RzT0JkR2tGME9RU3RwTUNxMXNQeFZYb3o5cXBmX2x4UnBqVUJZemFFTHVaVEVqQ2NtTnNFcVo?oc=5" target="_blank" rel="noopener noreferrer">비욘드포스트</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UWTlrRVoyUk9QSlRXVXNpeWo2WERELVpTZnJwV3FDenNuRDN5WHl6SGRHSzJ2Q0drUy00ZTU2WnAweTg3V05rdF95M2kxS0Nsc3g4bEhONHM0dw?oc=5" target="_blank" rel="noopener noreferrer">올해 가장 많이 팔린 책은? 교보문고 &#x27;2026년 베스트셀러&#x27; 10권</a>
+          <p class="s-meta"><span class="s-src">에스콰이어 코리아</span><span class="s-dot">·</span><time>12/08 19:44</time><span class="s-dot">·</span><span class="s-kw">교보문고</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">영화의 흥행과 함께 역주행한 SF 소설부터 출간된 지 100년이 지나도 사랑받는 고전 문학까지. 올 한 해 독자들의 마음을 사로잡은 책 열 권을 소개합니다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBXUHpCZ2wwN0NqMkZpSW04SWxwVDFOTEswcVVlQUlpUk9UUGlXVk82MmNLWDE0RjI0NkRlTnhSWTYzYWN0TmJfME9fQXMzTlA5ZG9JS3FLWQ?oc=5" target="_blank" rel="noopener noreferrer">대구광역시의사회, 교보생명·대한적십자사와 도시락 나눔 행사</a>
+          <p class="s-meta"><span class="s-src">MEDI:GATE NEWS</span><span class="s-dot">·</span><time>12/08 19:33</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">대구광역시의사회가 7일 대한적십자사 대구광역지사에서 교보생명 대구FP본부, 대한적십자사 대구광역시지사와 공동으로</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBXUHpCZ2wwN0NqMkZpSW04SWxwVDFOTEswcVVlQUlpUk9UUGlXVk82MmNLWDE0RjI0NkRlTnhSWTYzYWN0TmJfME9fQXMzTlA5ZG9JS3FLWQ?oc=5" target="_blank" rel="noopener noreferrer">MEDI:GATE NEWS</a><a class="outlet" href="https://www.medigatenews.com/news/1129837941" target="_blank" rel="noopener noreferrer">medigatenews.com</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.dkilbo.com/news/articleView.html?idxno=563740" target="_blank" rel="noopener noreferrer">대구시의사회·교보생명대구FP본부·대구적십자사, 대구적십자사 &#x27;든든...</a>
+          <p class="s-meta"><span class="s-src">dkilbo.com</span><span class="s-dot">·</span><time>12/08 17:30</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">대구시의사회는 지난 7일 대한적십자사 대구지사에서 ‘든든도시락 나눔 행사’를 교보생명 대구FP본부, 대한적십자사 대구지사와 공동으로 열었다. 이번 행사는 결식아동 및 중·장년, 독거노인, 장애인 등 어려운 이웃 200세대에 전달할 도시락을 제작·포장해 나눔 봉사 활동을 펼쳤다. 민복기 회장은 “우리 주변의 어려운 이웃들에게 따뜻한 위로와 힘이</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBRbWUyRjcwVldZME1zc1pYU0o3UkxrV29IOVBxLUdvWkFpeWxuUFRRaXJkTXZvYTFKYTU4UHRLYjJtaC0zRTd2bWVhSURGUTBYZ2ZVbk1tM3J4UQ?oc=5" target="_blank" rel="noopener noreferrer">교보문고, 베스트셀러 44주 기록 공개…&#x27;모순&#x27; 34주간 10위권</a>
+          <p class="s-meta"><span class="s-src">파이낸셜뉴스</span><span class="s-dot">·</span><time>12/08 15:05</time><span class="s-dot">·</span><span class="s-kw">교보문고</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">양귀자의 소설 &#x27;모순&#x27;은 올해 교보문고 주간 베스트셀러 10위권에 34주간 들었다. 유래혁의 소설 &#x27;수족관&#x27; 검색량은 전년 같은 기간의 32.5배로 늘었다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBiUXJPek9EWkpzWjZUWUl3TDJvMTlUYzRyN3ZacVJLSGV6a2U1Z3pOWU9TTWx1UDdDQ2M2ZFBaN1dBTXRNMGduNEotQ3BONFltTE1nbE1OS01uWGNnZ2tpMkVIX1Z4dw?oc=5" target="_blank" rel="noopener noreferrer">백희나 &#x27;구멍청&#x27; 올해의 책 1위…교보문고, 2026 독서 결산 공개</a>
+          <p class="s-meta"><span class="s-src">싱글리스트</span><span class="s-dot">·</span><time>12/08 09:23</time><span class="s-dot">·</span><span class="s-kw">교보문고</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>본 리포트의 제목·링크·보도시각·출처는 모두 <strong>네이버 뉴스 검색 API · 구글뉴스 RSS</strong>의 원본 데이터이며, 각 기사 <b>요약</b>은 원문 페이지가 제공하는 대표 설명(메타 요약)을 그대로 가져온 것입니다 — 별도의 생성형 요약은 없습니다. 동일 사실을 여러 매체가 보도하면 대표 1건으로 통합해 <b>N개 매체</b> 수와 언론사별 링크 버튼으로 표시했고, 한 매체만 보도한 건은 <b>단일 출처</b>로 표기했습니다.</p>
+    <p class="gen">수집 62건 → 통합 31건 · 제외 610건 · 생성 2026-12-09 09:04 KST</p>
+  </footer>
+</div>
+</body>
+</html>
