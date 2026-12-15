@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴스 클리핑 · 2026-12-15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f4ef; --card:#fbfaf6; --ink:#1d1c1a; --muted:#726d64; --faint:#948e83;
+    --line:#e5e1d7; --rule:#d7d2c6; --accent:#0f5f57; --accent-soft:rgba(15,95,87,.10);
+    --serif:"Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;
+    --sans:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --paper:#141311; --card:#1c1b17; --ink:#e9e6df; --muted:#a49e92; --faint:#867e71;
+      --line:#2a2822; --rule:#332f28; --accent:#5bb9ac; --accent-soft:rgba(91,185,172,.14); }
+  }
+  :root[data-theme="light"]{
+    --paper:#f5f4ef; --card:#fbfaf6; --ink:#1d1c1a; --muted:#726d64; --faint:#948e83;
+    --line:#e5e1d7; --rule:#d7d2c6; --accent:#0f5f57; --accent-soft:rgba(15,95,87,.10);
+  }
+  :root[data-theme="dark"]{
+    --paper:#141311; --card:#1c1b17; --ink:#e9e6df; --muted:#a49e92; --faint:#867e71;
+    --line:#2a2822; --rule:#332f28; --accent:#5bb9ac; --accent-soft:rgba(91,185,172,.14);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none!important; } }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 20px 72px; }
+  a{ color:var(--accent); }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+  .masthead{ text-align:center; padding:46px 0 20px; border-bottom:3px double var(--rule); }
+  .kicker{ margin:0; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .nameplate{ margin:.22em 0 .14em; font-family:var(--serif); font-weight:800; color:var(--ink);
+    font-size:clamp(2.1rem,6vw,2.9rem); letter-spacing:-.01em; }
+  .dateline{ margin:0; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .archive-link{ display:inline-block; margin-top:14px; font-size:.8rem; color:var(--accent);
+    text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 15px;
+    transition:background .15s,border-color .15s; }
+  .archive-link:hover{ background:var(--accent-soft); border-color:var(--accent); }
+
+  .summary{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px;
+    padding:16px 2px; border-bottom:1px solid var(--line); }
+  .figs{ display:flex; gap:26px; }
+  .fig{ display:flex; flex-direction:column; line-height:1.05; }
+  .fig .n{ font-family:var(--serif); font-size:1.55rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .fig .l{ font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); margin-top:4px; }
+  .topsrc{ margin:0 0 0 auto; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .topsrc-l{ color:var(--faint); margin-right:6px; }
+
+  .deptnav{ position:sticky; top:0; z-index:5; display:flex; gap:4px; flex-wrap:wrap;
+    padding:10px 0; margin-bottom:6px; background:var(--paper); border-bottom:1px solid var(--line); }
+  .deptnav a{ font-size:.82rem; color:var(--muted); text-decoration:none; padding:4px 11px;
+    border-radius:999px; white-space:nowrap; transition:background .15s,color .15s; }
+  .deptnav a:hover{ color:var(--ink); background:var(--accent-soft); }
+  .deptnav a b{ color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; margin-left:3px; }
+
+  .dept{ margin-top:36px; scroll-margin-top:58px; }
+  .dept-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    margin:0 0 4px; padding-bottom:9px; border-bottom:2px solid var(--ink); }
+  .dept-name{ font-family:var(--serif); font-size:1.4rem; font-weight:700; color:var(--ink); }
+  .dept-count{ font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .stories{ list-style:none; margin:0; padding:0; }
+  .story{ padding:16px 0; border-top:1px solid var(--line); }
+  .stories .story:first-child{ border-top:none; }
+  .s-title{ display:block; font-family:var(--serif); font-size:1.14rem; font-weight:700;
+    line-height:1.38; color:var(--ink); text-decoration:none; text-wrap:balance; transition:color .15s; }
+  .s-title:hover{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .s-meta{ margin:6px 0 0; font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .s-src{ color:var(--muted); font-weight:600; }
+  .s-kw{ color:var(--faint); }
+  .s-dot{ color:var(--faint); margin:0 7px; }
+  .s-media{ color:var(--accent); font-weight:600; }
+  .s-single{ color:var(--faint); font-style:italic; }
+  .s-desc{ margin:7px 0 0; font-size:.875rem; color:var(--muted); line-height:1.6; }
+  .outlets{ margin-top:9px; display:flex; flex-wrap:wrap; gap:5px; }
+  .outlet{ font-size:.72rem; color:var(--muted); text-decoration:none; border:1px solid var(--line);
+    border-radius:6px; padding:3px 9px; transition:color .12s,border-color .12s,background .12s; }
+  .outlet:hover{ color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .empty{ color:var(--faint); font-size:.9rem; padding:8px 0; }
+
+  footer{ margin-top:54px; padding-top:18px; border-top:3px double var(--rule);
+    color:var(--faint); font-size:.76rem; line-height:1.65; }
+  footer p{ margin:0 0 6px; }
+  footer strong{ color:var(--muted); }
+  footer .gen{ font-variant-numeric:tabular-nums; }
+
+  @media (max-width:560px){
+    .summary{ gap:12px 18px; } .figs{ gap:18px; }
+    .topsrc{ margin:6px 0 0; width:100%; }
+    .deptnav{ overflow-x:auto; flex-wrap:nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="kicker">출판·유통 시장 데일리 브리프</p>
+    <h1 class="nameplate">뉴스 클리핑</h1>
+    <p class="dateline">2026년 12월 15일 화요일 · 최근 24시간 12/14 09:13–12/15 09:13 KST</p>
+    <a class="archive-link" href="index.html">지난 리포트 아카이브 →</a>
+  </header>
+
+  <div class="summary">
+    <div class="figs">
+      <div class="fig"><span class="n">57</span><span class="l">총 기사</span></div>
+      <div class="fig"><span class="n">24</span><span class="l">다중매체</span></div>
+      <div class="fig"><span class="n">33</span><span class="l">단일 출처</span></div>
+      <div class="fig"><span class="n">4</span><span class="l">분야</span></div>
+    </div>
+    <p class="topsrc"><span class="topsrc-l">많이 다룬 매체</span>한국경제 3 · 조선일보 2 · 아이뉴스24 2 · 연합뉴스 2 · 아시아경제 2</p>
+  </div>
+
+  <nav class="deptnav" aria-label="분야 바로가기"><a href="#g0">출판 <b>10</b></a><a href="#g1">리테일 업계 <b>29</b></a><a href="#g2">경쟁사 <b>3</b></a><a href="#g3">자사·주주사 <b>15</b></a></nav>
+
+  <main>
+    <section id="g0" class="dept">
+      <h2 class="dept-head"><span class="dept-name">출판</span><span class="dept-count">10건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://www.tokenpost.kr/news/general/455155" target="_blank" rel="noopener noreferrer">저녁 7시 독립서점, 작가가 영어로 첫 문장을 꺼내면 책 옆 휴대폰에 &#x27;바...</a>
+          <p class="s-meta"><span class="s-src">tokenpost.kr</span><span class="s-dot">·</span><time>12/15 07:46</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">해외 작가를 초청한 북토크의 관건은 독자의 질문이 작가에게 닿는 시간이다. AI 실시간 통역 서비스 바로튠(Barotune)을 쓰면 작가의 말을 독자 휴대폰에 30개 언어 자막으로 띄우고 질문은 작가의 언어로 옮겨, 통역을 기다리던 시간을 대화로 돌릴 수 있다. 북토크에 바로튠을…</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.chosun.com/opinion/specialist_column/2026/12/14/FO65IRJ5GFDJTHHR2NV35PGR2A/?utm_source=naver&amp;utm_medium=referral&amp;utm_campaign=naver-news" target="_blank" rel="noopener noreferrer">[김국현의 과학기술 유행어 도감] [25] 책도 스트리밍 시대로</a>
+          <p class="s-meta"><span class="s-src">조선일보</span><span class="s-dot">·</span><time>12/14 23:40</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">디지털 플랫폼이 도서 서비스를 강화하며 출판 업계의 스트리밍 시대를 열고 있습니다. 스포티파이의 오디오북 확장과 유튜브의 도서 페이지 개설, 틱톡의 북톡 열풍은 책이 영상과 결합하여 실시간으로 소비되는 새로운 독서 문화의 확산을 보여줍니다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.hankyung.com/article/2026121492951" target="_blank" rel="noopener noreferrer">정약용 책인 줄 알고 샀는데…출판계 발칵 뒤집힌 사연</a>
+          <p class="s-meta"><span class="s-src">한국경제</span><span class="s-dot">·</span><time>12/14 18:23</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">정약용 책인 줄 알고 샀는데…출판계 발칵 뒤집힌 사연, AI 논란에 휩싸인 출판계 모티브, 가짜 저자 표기에 판매 중단&amp;middot;신간 출고 중지 글항아리 AI번역 이어 신뢰 훼손</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="http://www.gndomin.com/news/articleView.html?idxno=500917" target="_blank" rel="noopener noreferrer">여현 신승희 시인 &#x27;시대적 변화&#x27; 대상·제9회 문학세계작가상 수상</a>
+          <p class="s-meta"><span class="s-src">gndomin.com</span><span class="s-dot">·</span><time>12/14 18:14</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">시창작·시낭송 교실 20년 운영…후학 양성·지역 문화예술 발전 기여 전국 시낭송 경연대회 13년째 주관…문학과 봉사로 이어온 예술 인생 여현(如晛) 신승희 시인이 시집 ‘시대적 변화’로 대상을 수상하고 제9회 문학세계작가상까지 받았다. 오랜 세월 창작과 교육, 시낭송 보급에 힘써온 성과를 인정받았다는 점에서 의미를 더한다. 이번 행사는 월간</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://game.donga.com/125578/" target="_blank" rel="noopener noreferrer">[겜덕연구소] 당신이 하드코어 게임덕후라면! 스타비즈 출판사를 꼭 알...</a>
+          <p class="s-meta"><span class="s-src">동아일보</span><span class="s-dot">·</span><time>12/14 15:54</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">(해당 기사는 지난 2025년 5월 22일 네이버 오리지널 시리즈 게임동아 겜덕연구소를 통해서 먼저 소개된 기사입니다.) 안녕하세요! [겜덕 연구소]를 운영하고 있는 조기자입니다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE95bXBHYXhzcUhqV0NLTXM2SGV3WEtfMFBlTXc5Yk56cjVnUWo0Qk45UzZZVFBGRGxuV1lBdGZWM01fWHV6Z1pFc0RwUQ?oc=5" target="_blank" rel="noopener noreferrer">대구시의회 “226억 출판지원센터 성과는?”…학생 금융교육 공백도 도마 위</a>
+          <p class="s-meta"><span class="s-src">아이뉴스24</span><span class="s-dot">·</span><time>12/14 14:48</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-media">6개 매체</span></p>
+          <p class="s-desc">이영애 의원 &amp;ldquo;개관 10년 앞둔 출판산업지원센터 기능&amp;middot;운영체계 전면 재검토해야&amp;rdquo; 오명환 의원 &amp;ldquo;4년째 경제&amp;middot;금융교육 선도학교 3곳뿐&amp;hellip;모든 고3 학생으로 교육 확대해야&amp;rdquo; 대구시의회가 막대한 예산을 투입한 대구출판산업지원센터의 운영 실효성과 학교 현장의 경제&amp;middot;금융교육 공백을 잇따라 지적하며 대구시와 대구…</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE95bXBHYXhzcUhqV0NLTXM2SGV3WEtfMFBlTXc5Yk56cjVnUWo0Qk45UzZZVFBGRGxuV1lBdGZWM01fWHV6Z1pFc0RwUQ?oc=5" target="_blank" rel="noopener noreferrer">아이뉴스24</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1ab095MGJSTmxSSEFfaXQyRU1UeEFNV1E0eTZtdzRNdmF1WEZ0ZVBaSzNOLUc3NDRwN0doSUp3RHFyRTJnajFfNGNqWmR5bFFkNkRmMXBLTlFjYkFTLWRYZWpTbDhtNzFRc1E?oc=5" target="_blank" rel="noopener noreferrer">www.hidomin.com</a><a class="outlet" href="https://www.hidomin.com/news/articleView.html?idxno=733733" target="_blank" rel="noopener noreferrer">hidomin.com</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1vTjJIcmZYTW01NjlERElrX0dSRTdITG5zZUQxX080ZVp5MkVZanJ2SDVYSTVldGpLN2FpbWpuV0VFcGdpV0preU1QUFg1UXlFWXgwcmh2VFYtWnhYcGxGbG9zT3l2MVhX?oc=5" target="_blank" rel="noopener noreferrer">대경일보</a><a class="outlet" href="https://www.dkilbo.com/news/articleView.html?idxno=564478" target="_blank" rel="noopener noreferrer">dkilbo.com</a><a class="outlet" href="http://www.breaknews.com/1259936" target="_blank" rel="noopener noreferrer">breaknews.com</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.upkoreanews.kr/news/articleView.html?idxno=101683" target="_blank" rel="noopener noreferrer">교원그룹, 50여 종 자체 전집으로 독서교육 계약·해외 판권 수출 확대...</a>
+          <p class="s-meta"><span class="s-src">upkoreanews.kr</span><span class="s-dot">·</span><time>12/14 13:43</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">교원그룹이 장기간 축적한 자체 출판 콘텐츠의 사업적 가치를 높이며 교육 본업의 경쟁력을 한층 강화하고 있다. 학령인구 감소로 교육시장의 구조적 변화가 이어지는 가</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.ksilbo.co.kr/news/articleView.html?idxno=1075118" target="_blank" rel="noopener noreferrer">더컬쳐앤 출판사, 메디게이트 개원 컨퍼런스 참가… 의료인 출판부터 글...</a>
+          <p class="s-meta"><span class="s-src">ksilbo.co.kr</span><span class="s-dot">·</span><time>12/14 13:22</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">더컬쳐앤 출판사(대표 이서진)가 지난 13일 열린 메디게이트 개원 컨퍼런스에 전시 부스를 마련하고 의료인 대상 전문 출판 및 맞춤형 브랜딩 솔루션을 소개했다.행사를 통해 더컬쳐앤 출판사는 수십 명 규모의 의료인 출판 상담 데이터베이스를 구축했다. 현장에는 2027년부터 2028년 사이 개원을 앞둔 예비 개원의부터 현직 병원장까지 다양한 의료인들이 방문해 출판 및 사전 브랜딩에 대한 높은 관심…</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.yna.co.kr/view/AKR20261214067600005?input=1195m" target="_blank" rel="noopener noreferrer">문학동네 매각 추진에 편집위원도 우려…&quot;마음의 부대낌 있었다&quot;</a>
+          <p class="s-meta"><span class="s-src">연합뉴스</span><span class="s-dot">·</span><time>12/14 10:53</time><span class="s-dot">·</span><span class="s-kw">출판 시장</span><span class="s-dot">·</span><span class="s-media">3개 매체</span></p>
+          <p class="s-desc">(서울=연합뉴스) 김기훈 기자 = 문학동네의 인수 우선협상대상자로 다우키움그룹이 선정돼 매각 절차가 진행 중인 가운데 계간지 &#x27;문학동네&#x27;에 매각...</p>
+          <div class="outlets"><a class="outlet" href="https://www.yna.co.kr/view/AKR20261214067600005?input=1195m" target="_blank" rel="noopener noreferrer">연합뉴스</a><a class="outlet" href="https://news.tvchosun.com/site/data/html_dir/2026/12/14/2026121490125.html" target="_blank" rel="noopener noreferrer">news.tvchosun.com</a><a class="outlet" href="https://www.newsis.com/view/NISX20261214_0003908508" target="_blank" rel="noopener noreferrer">뉴시스</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://view.asiae.co.kr/article/2026121409223375109" target="_blank" rel="noopener noreferrer">가짜 번역가 이어 작가 몰래 AI 삽화까지…출판계 잇단 &#x27;AI 갈등&#x27;</a>
+          <p class="s-meta"><span class="s-src">아시아경제</span><span class="s-dot">·</span><time>12/14 09:25</time><span class="s-dot">·</span><span class="s-kw">출판업계</span><span class="s-dot">·</span><span class="s-media">5개 매체</span></p>
+          <p class="s-desc">글항아리의 인공지능(AI) 번역 논란에 이어 소설가 김금희의 산문집에 작가 동의 없이 AI 삽화가 들어간 사실이 알.</p>
+          <div class="outlets"><a class="outlet" href="https://view.asiae.co.kr/article/2026121409223375109" target="_blank" rel="noopener noreferrer">아시아경제</a><a class="outlet" href="https://www.dailian.co.kr/news/view/1726538/?sc=Naver" target="_blank" rel="noopener noreferrer">데일리안</a><a class="outlet" href="https://news.jtbc.co.kr/article/NB12332952?influxDiv=NAVER" target="_blank" rel="noopener noreferrer">news.jtbc.co.kr</a><a class="outlet" href="https://www.chosun.com/culture-life/book/2026/12/15/R66VFQG5AFAD7KJW5VMVODSWJY/?utm_source=naver&amp;utm_medium=referral&amp;utm_campaign=naver-news" target="_blank" rel="noopener noreferrer">조선일보</a><a class="outlet" href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8738749&amp;ref=A" target="_blank" rel="noopener noreferrer">KBS</a></div>
+        </li>
+        </ol>
+    </section>
+    <section id="g1" class="dept">
+      <h2 class="dept-head"><span class="dept-name">리테일 업계</span><span class="dept-count">29건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://www.todaykorea.co.kr/news/articleView.html?idxno=409512" target="_blank" rel="noopener noreferrer">[아듀! 2026] ESG &#x27;선언&#x27; 넘어 &#x27;실행&#x27;하는 신세계백화점, 환경·상생·배...</a>
+          <p class="s-meta"><span class="s-src">todaykorea.co.kr</span><span class="s-dot">·</span><time>12/15 09:00</time><span class="s-dot">·</span><span class="s-kw">신세계백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">투데이코리아=김채윤 기자 | 기업의 사회적 책임에 대한 중요성이 커지고 있는 가운데 신세계백화점이 생태계 보전과 협력사 상생을 축으로 ESG(환경·사회·지배구조)</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.news1.kr/industry/distribution/6386874" target="_blank" rel="noopener noreferrer">올리브영 글로벌몰, 月이용자 900만 돌파, 주문액도 54%↑…&quot;해외수요 확...</a>
+          <p class="s-meta"><span class="s-src">뉴스1</span><span class="s-dot">·</span><time>12/15 08:59</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-media">13개 매체</span></p>
+          <p class="s-desc">11월 회원 600만명 확보…캐나다·호주·일본 등 비미국 시장 성장 CJ올리브영(340460)의 K뷰티 역직구 플랫폼 &#x27;올리브영 글로벌몰&#x27; 월간 활성 이용자 수(MAU)가 900만명을 돌파했다. 올해 1~11월 주문액도 전년 동기 …</p>
+          <div class="outlets"><a class="outlet" href="https://www.news1.kr/industry/distribution/6386874" target="_blank" rel="noopener noreferrer">뉴스1</a><a class="outlet" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE4yQTNoWnh0U1ZPQkxETWM3LTFiZUZ1eW1FQzhnSEkwS2pmUlNrUUFVRWFPZGlZaUZTaVZ3TF9EQzBGNS1KUXJjMmZlZkpGalJmX1Y3QnBHUXBXcGkteXBhWUx3d2FfVmZmS2lHNlYybTVzNmxY?oc=5" target="_blank" rel="noopener noreferrer">파이낸셜포스트</a><a class="outlet" href="https://www.financialpost.co.kr/news/articleView.html?idxno=306805" target="_blank" rel="noopener noreferrer">financialpost.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBUSkhJUEJkN2ZLQ0hhRTFSY21vVzZ4TTJHdWdvcnJiUkJPeEdWaEpjT1ZHWTZOd0Z6SnVhMmlDc0g5Qnh1MDR4b1FrcThNazdMSXFFRG1vNWFKRTRiWDBKLTlQV2pQOGlqajR4Y0JSQdIBckFVX3lxTFBrb0ZldGY4dFlkbVJHQ1dtUVhQRS12UEtmdFQwVjdNcXFPZlRzRWhaTGlPdlpXU1V2VGNzYnVVemhqcnZQUXRheFpydHZBbUJVU0NFX1ZYTHU0OEluaUpha3YtREd0Nm9pUWl0MWc2cmFVQQ?oc=5" target="_blank" rel="noopener noreferrer">팝콘뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1LMmRuanlLTTFNQnRSRG1hNUQtOTJETnVsbjBDUWFucEJDZThpVS15NlNXcm1hRFlidjZ5bHFNb25fTjhFMm4xaFhhRVFjTWIyWTBqSnlnZG9CeHp1OVZRV0F0dS1GTE5rd0ZjOXhuMUd6azQ?oc=5" target="_blank" rel="noopener noreferrer">충남일보</a><a class="outlet" href="https://www.youthdaily.co.kr/news/article.html?no=231205" target="_blank" rel="noopener noreferrer">youthdaily.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE81T1Y3d3ZyY2tFcnhWaVhWY2ZJZUY2YzZYcThJdEppVjByZ1M4MDRHWlJnZ3FTZEltM3VIazdnNlFMYkxQZ05kRllyTE55ZW5uNXFnQXpiSmJ5WUNra19jaHpocHB6LWc?oc=5" target="_blank" rel="noopener noreferrer">청년일보</a><a class="outlet" href="http://www.the-biz.co.kr/news/articleView.html?idxno=733442" target="_blank" rel="noopener noreferrer">the-biz.co.kr</a><a class="outlet" href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612150848496710283" target="_blank" rel="noopener noreferrer">dnews.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ZQ2dkWWNoQ2prLWh0RVFHdU1Qd0d5OTB3OXFPZzNrM2IyeVBTekFYNVBnSlJlcjEydmxEcWFnX3R6QjE1bGM5cUpEV0swTWw3NEloM1RpLThNRW5fUWZwb21QYVE?oc=5" target="_blank" rel="noopener noreferrer">매일일보</a><a class="outlet" href="https://www.m-i.kr/news/articleView.html?idxno=2031061" target="_blank" rel="noopener noreferrer">m-i.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1vbVpiczQ0WkFfOXVYVlBHR3AxRjh5dzE4LVcyWlkta1N5ZHVuZHlqN0V2U0NrdU9ZV3dwU2RKQXVnT2wzeGhBakh6eG5uVHZ5Um9fN3lzZmVhc3prQlE?oc=5" target="_blank" rel="noopener noreferrer">CJ올리브영</a><a class="outlet" href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=514149" target="_blank" rel="noopener noreferrer">pinpointnews.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE5hUUZtQkRUZF9vQ29VN25kTHI1bVgzdE85VlpyZUdMTFJVZHRFd0JiOUFkQU42WEhTc2MxZEZpa1hIMWFHTU42YTFKZlZVdFBpLWl1aUM5TGlHTzB4UlotWkRkWDM?oc=5" target="_blank" rel="noopener noreferrer">현대백화점 식품관, 2030 매출 22%↑…프리미엄 장보기 수요 공략</a>
+          <p class="s-meta"><span class="s-src">서울경제TV</span><span class="s-dot">·</span><time>12/15 08:54</time><span class="s-dot">·</span><span class="s-kw">현대백화점</span><span class="s-dot">·</span><span class="s-media">3개 매체</span></p>
+          <p class="s-desc">현대백화점 식품관의 주요 소비층으로 2030세대가 떠오르고 있다. 건강과 맛을 동시에 추구하는 소비 트렌드가 확산하면서 프리미엄 식재료와 간편 손</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE5hUUZtQkRUZF9vQ29VN25kTHI1bVgzdE85VlpyZUdMTFJVZHRFd0JiOUFkQU42WEhTc2MxZEZpa1hIMWFHTU42YTFKZlZVdFBpLWl1aUM5TGlHTzB4UlotWkRkWDM?oc=5" target="_blank" rel="noopener noreferrer">서울경제TV</a><a class="outlet" href="https://www.sentv.co.kr/article/view/sentv202612150031" target="_blank" rel="noopener noreferrer">sentv.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBDZ1dQSXhEN2RSbzUxdjFKNGlXOVM2S1lOcHlvWWgzNnF5R3YyVXNqSlZLVEVRY3VxdTlnY0FSeU5KOXBYWmE5eGhreG5pdU1oOU9PalRBYV9JcGVLMVR4cVBneUZiZmNDUVlXYlVLTdIBckFVX3lxTE9ENXhqbzNJbWFROGdCUmVUV2JwYUVCVUo5NFFXSldVVDZaUGdBamVpcEhNSFJqRUdfaTU2THdubllEMkdfQW9lSWtLNUZmSzJscnJCVmVkT19UUUdHbHI2S1F5Tmx0eXpTWjJsdHN0Nmd6QQ?oc=5" target="_blank" rel="noopener noreferrer">팝콘뉴스</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.news1.kr/industry/fashion/6386808" target="_blank" rel="noopener noreferrer">&#x27;24년 광화문 스타벅스&#x27; 빈자리에 올리브영 들어선다</a>
+          <p class="s-meta"><span class="s-src">뉴스1</span><span class="s-dot">·</span><time>12/15 08:41</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">지상 1~3층 규모…내년 6월 전후 오픈 전망 스타벅스 광화문점이 24년 만에 문을 닫은 자리에 CJ올리브영이 들어선다.14일 업계에 따르면 올리브영은 이달 초 현대해상 광화문사옥 별관에 대한 임대차 계약을 …</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.socialvalue.kr/news/view/1065569767245153" target="_blank" rel="noopener noreferrer">CJ올리브영, 글로벌몰 성장세 지속…K뷰티 수출 플랫폼 역할 ‘톡톡’</a>
+          <p class="s-meta"><span class="s-src">socialvalue.kr</span><span class="s-dot">·</span><time>12/15 08:38</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">CJ올리브영(올리브영)이 국가별 소비 특성을 반영한 현지화 전략을 앞세워 글로벌 시장 고객을 공략하고 있다. 해외 소비자들의 수요가 스킨케어에서 색조화장품과 웰니스 상품으로 확대되면서 국내 중소 브랜드의 해외...</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE44LXNrNHpTT1hlT01IVnlqT1psWnI4S0VnT2tMOF8xNzRaLWw0dkZPOEFYTDhrMTE4OGpyUnRhUllCWkp2VlZIcW94RmpGeGZtVEZCOE9RbVZLaGh5bEFrdW9zSnM4dw?oc=5" target="_blank" rel="noopener noreferrer">서울 크리스마스 명소 현대백화점 무역센터점, 예약 없이 즐기는 뉴욕 감성 포토존과 무료 커피 팁</a>
+          <p class="s-meta"><span class="s-src">파이트타임즈</span><span class="s-dot">·</span><time>12/14 21:48</time><span class="s-dot">·</span><span class="s-kw">현대백화점</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE44LXNrNHpTT1hlT01IVnlqT1psWnI4S0VnT2tMOF8xNzRaLWw0dkZPOEFYTDhrMTE4OGpyUnRhUllCWkp2VlZIcW94RmpGeGZtVEZCOE9RbVZLaGh5bEFrdW9zSnM4dw?oc=5" target="_blank" rel="noopener noreferrer">파이트타임즈</a><a class="outlet" href="https://www.ftimes.kr/news/articleView.html?idxno=41672" target="_blank" rel="noopener noreferrer">ftimes.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308356" target="_blank" rel="noopener noreferrer">올리브영 신사점, 상권 이동의 27년을 지켜본 1호점</a>
+          <p class="s-meta"><span class="s-src">greenpostkorea.co.kr</span><span class="s-dot">·</span><time>12/14 18:16</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">제일제당 HBC 사업부가 한국 최초 드러그스토어를 표방해 처음 낸 올리브영 1호점이다. 1호점은 이후 최초... 신사동에는 1980년대 이후 소형 상가에 학원과 병원이 입주했다 올리브영도 당시 주변에 병원이 있는지를...</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9iZHRiVjlXcjBUTVZ4V0ZjUmQ4alhQbGR3T2RxVkMwMkhfRTZVU0dJNkRtQkdjTWVRN21aNjhtSXpxUmZFaFF3bjFPNzVuWGpMMTVHN1RWc0ZkNVctV3pQb2tqOHVmSG1JeGc?oc=5" target="_blank" rel="noopener noreferrer">GS25, &#x27;신인감독 김연경2&#x27; 팬케이크 포토카드 공개... 라인업은?</a>
+          <p class="s-meta"><span class="s-src">금강일보</span><span class="s-dot">·</span><time>12/14 17:58</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.gametoc.co.kr/news/articleView.html?idxno=114005" target="_blank" rel="noopener noreferrer">토카이 테이오 &quot;트레이너들! GS25에서 만나자&quot;</a>
+          <p class="s-meta"><span class="s-src">gametoc.co.kr</span><span class="s-dot">·</span><time>12/14 17:56</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">카카오게임즈 모바일 게임 ‘우마무스메 프리티 더비’가 국내 대표 편의점 브랜드 GS25와 함께 팬들에게 일상의 즐거움을 제공한다.카카오게임즈는 12월 30일부터</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.huffingtonpost.kr/article/262909" target="_blank" rel="noopener noreferrer">CJ올리브영 커질수록 돈 버는 지주사 CJ : 브랜드 사용료 5년 새 3.3배, 내...</a>
+          <p class="s-meta"><span class="s-src">huffingtonpost.kr</span><span class="s-dot">·</span><time>12/14 17:36</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">CJ올리브영의 가파른 성장에 지주회사 CJ가 거둬들이는 브랜드 사용료도 크게 늘어날 전망이다. 내년 올리브영의 브랜드 사용료 예상 거래금액은 약 288억 원으로 올해보다 16.7% 증가했다. 2022년과 비교하면 3.3배 규모다. 사용료율을 높이지 않아도 계열사의 매출</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1DSm5IUzJSX216T1JvbEI5ampBRVd2a0lZYWdmRU9Fd1E0UF9tai1KYXN6UGU5bFRhSWczMFdpODN3Ymdjdmo3T1RXcnNodGZlLXprLXhBMXdLNUpMNlFiZl9lSUFoN1VWdzBNLQ?oc=5" target="_blank" rel="noopener noreferrer">현대백화점, 대량보유 정정…현대지에프홀딩스 변동분 290,000주</a>
+          <p class="s-meta"><span class="s-src">파이낸스투데이</span><span class="s-dot">·</span><time>12/14 17:26</time><span class="s-dot">·</span><span class="s-kw">현대백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1KZUhXWWRqWGdBY2w1YU1FbE10Vm9Vek8tVjFPZVhuVE8xel9yMnU3QzNCTVpTS0JLaGE4WnZyTFl2ZkVrVXBQdVRwOHJkQ2JIdjVCLVNTV3M4Z9IBVEFVX3lxTE95R0xoaU1SZ3A5c1M5OUZIOFRkeHRCUTFNbnRMT1lUNHVON1FmVVBrUXJ3djhoUkhvM3o0MjY4bm9sNzc3NVpKd05HNW5jUkc0NjJLbw?oc=5" target="_blank" rel="noopener noreferrer">현대백화점그룹, 주력 사업 &#x27;동반 성장&#x27;…수익성 개선에 &#x27;탄력&#x27;</a>
+          <p class="s-meta"><span class="s-src">더팩트</span><span class="s-dot">·</span><time>12/14 17:12</time><span class="s-dot">·</span><span class="s-kw">현대백화점</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1KZUhXWWRqWGdBY2w1YU1FbE10Vm9Vek8tVjFPZVhuVE8xel9yMnU3QzNCTVpTS0JLaGE4WnZyTFl2ZkVrVXBQdVRwOHJkQ2JIdjVCLVNTV3M4Z9IBVEFVX3lxTE95R0xoaU1SZ3A5c1M5OUZIOFRkeHRCUTFNbnRMT1lUNHVON1FmVVBrUXJ3djhoUkhvM3o0MjY4bm9sNzc3NVpKd05HNW5jUkc0NjJLbw?oc=5" target="_blank" rel="noopener noreferrer">더팩트</a><a class="outlet" href="https://news.tf.co.kr/read/economy/2400593.htm" target="_blank" rel="noopener noreferrer">news.tf.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE95TjA1WnQtb3hFbms2WG0weFNKaWxBLWdZOGVqSGhWTHVrdUNLVU8wdmJ3NlVKSGtVQzJ4WWx2ZEVpQjg1OGx3QVltTGdsM0pZVmtmeA?oc=5" target="_blank" rel="noopener noreferrer">K뷰티 타고 몸집 키운 올리브영…내년 매출 7조원대 전망</a>
+          <p class="s-meta"><span class="s-src">이투데이</span><span class="s-dot">·</span><time>12/14 17:00</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">내년 CJ 브랜드 사용료 288억원 책정…역산하니 7조1985억원외국인 오프라인 매출 비중 4년 새 2%→33%북미 현지 출점 가속…외형 성장 속 수익성 확보</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE95TjA1WnQtb3hFbms2WG0weFNKaWxBLWdZOGVqSGhWTHVrdUNLVU8wdmJ3NlVKSGtVQzJ4WWx2ZEVpQjg1OGx3QVltTGdsM0pZVmtmeA?oc=5" target="_blank" rel="noopener noreferrer">이투데이</a><a class="outlet" href="https://www.etoday.co.kr/news/view/2660648" target="_blank" rel="noopener noreferrer">etoday.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.wsobi.com/news/articleView.html?idxno=400481" target="_blank" rel="noopener noreferrer">현대백화점그룹 &#x27;소비자중심경영 사업자&#x27; 지정·&#x27;고령친화우수식품&#x27; 15종...</a>
+          <p class="s-meta"><span class="s-src">wsobi.com</span><span class="s-dot">·</span><time>12/14 16:44</time><span class="s-dot">·</span><span class="s-kw">현대백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">[여성소비자신문 최문정 기자] 현대백화점그룹 한섬은 소비자중심경영 사업자로 지정됐으며, 현대그린푸드는 정부로부터 ‘고령친화우수식품’ 15종을 추가로 지정받았다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMibkFVX3lxTFBsSnhPYXp6b3VqcTcwR21XZ1JkTkxKOTJFTnlXNW10b1R4ZERkSEM1WDJISUZISWc1S3F5QTR0a1VZY1VDR29ld2R3UWNRemVjR2g4MmtreWs5TkdHSTJoc1JLLUhVNlpvYVl0eWtB?oc=5" target="_blank" rel="noopener noreferrer">CU·GS25·세븐일레븐···크리스마스 케이크로 연말 수요 공략</a>
+          <p class="s-meta"><span class="s-src">폴리뉴스 Polinews</span><span class="s-dot">·</span><time>12/14 16:38</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-media">3개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMibkFVX3lxTFBsSnhPYXp6b3VqcTcwR21XZ1JkTkxKOTJFTnlXNW10b1R4ZERkSEM1WDJISUZISWc1S3F5QTR0a1VZY1VDR29ld2R3UWNRemVjR2g4MmtreWs5TkdHSTJoc1JLLUhVNlpvYVl0eWtB?oc=5" target="_blank" rel="noopener noreferrer">폴리뉴스 Polinews</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1weDVtVWVnNEh1TWVXcHZuMGloaDNKSjFMSTVNWF9PNGxlTU9ELURVQVR0MzZWOFZRNEU4MW1Kc2RqenBjUFRfRUdrMkZWX0N5dkJQdGw0dUxWQko5Q1VlMFU3NDdoLXp6dTlQMXBWd0hUSFk?oc=5" target="_blank" rel="noopener noreferrer">오늘경제</a><a class="outlet" href="https://www.startuptoday.co.kr/news/articleView.html?idxno=821866" target="_blank" rel="noopener noreferrer">startuptoday.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.yna.co.kr/view/AKR20261214115100030?input=1195m" target="_blank" rel="noopener noreferrer">오프라인 뷰티 시장 놓고 정면충돌…무신사·올리브영 갈등 격화</a>
+          <p class="s-meta"><span class="s-src">연합뉴스</span><span class="s-dot">·</span><time>12/14 16:02</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">(서울=연합뉴스) 박예나 기자 = 패션 플랫폼 무신사가 오프라인 뷰티 사업을 확대하면서 시장을 주도해 온 CJ올리브영과의 신경전이 가열되고 있다...</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE5oaUV3aU1hN3JTaHJtM1h5UDJ6eDRicmJ2ZkNlYnJsN1JPQnNiT3lDeEJ6SlFCTmdzVkhNOXkzZFBWeGRpUWg5S2Q1ajJ5WW4xZkxkemRvQTlEbG44RUJvMUNEaGJDb2R2MEpDT2d3?oc=5" target="_blank" rel="noopener noreferrer">현대홈쇼핑 인적분할 완료…현대백화점그룹 지배구조 단일화 속도</a>
+          <p class="s-meta"><span class="s-src">이투데이</span><span class="s-dot">·</span><time>12/14 15:23</time><span class="s-dot">·</span><span class="s-kw">현대백화점</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE5oaUV3aU1hN3JTaHJtM1h5UDJ6eDRicmJ2ZkNlYnJsN1JPQnNiT3lDeEJ6SlFCTmdzVkhNOXkzZFBWeGRpUWg5S2Q1ajJ5WW4xZkxkemRvQTlEbG44RUJvMUNEaGJDb2R2MEpDT2d3?oc=5" target="_blank" rel="noopener noreferrer">이투데이</a><a class="outlet" href="https://www.etoday.co.kr/news/view/2660610" target="_blank" rel="noopener noreferrer">etoday.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE54VlBNeWhiQ1VqcVRBcWlrSzFnaXRpcllrRExWb2Y1ckJ1WU9uRTVwa1pWUjJabEFneGZzT1pQcTZyc3RWYmpGc0RMUy1mZEhBWW1zaFpRaDktN0t5RTJOeloxdFRuVzhBUXZPX1RB?oc=5" target="_blank" rel="noopener noreferrer">[EZ 클릭] 올리브영 아성에 무신사 도전장…K-뷰티 유통 주도권 ‘충돌’</a>
+          <p class="s-meta"><span class="s-src">이지경제</span><span class="s-dot">·</span><time>12/14 14:45</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBFd0FYeGMwTWhoOG02U3JOOTNWeGJ1MDFQUjVwZ3RaR09lQjh6dkk2Y2lPVXZRbzFvbml6a1pNNlhOalIxV1RqM0w3MjBwZXdyYUZORlhvdw?oc=5" target="_blank" rel="noopener noreferrer">이재현 CJ그룹 승계 방정식 복잡해졌다 : CJ올리브영 합병카드 부상하는데 공정가액 변수</a>
+          <p class="s-meta"><span class="s-src">허프포스트코리아</span><span class="s-dot">·</span><time>12/14 14:43</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-media">3개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBFd0FYeGMwTWhoOG02U3JOOTNWeGJ1MDFQUjVwZ3RaR09lQjh6dkk2Y2lPVXZRbzFvbml6a1pNNlhOalIxV1RqM0w3MjBwZXdyYUZORlhvdw?oc=5" target="_blank" rel="noopener noreferrer">허프포스트코리아</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE84QnN4bFR2NzhRU2NBLVVfbmx6b3EwWUNnZHZfWXBPUUc3U2U2TERVai1lQXotYVpyN0VVMm5YZFpqSGtjRHU4SHRYLXBiRmlwLUppWk5nUVBtdw?oc=5" target="_blank" rel="noopener noreferrer">브릿지경제</a><a class="outlet" href="http://www.lkp.news/news/articleView.html?idxno=87103" target="_blank" rel="noopener noreferrer">lkp.news</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBhY1Z2bV9rT0hlLXlqSWlYVkYxZ09Ec1VXNkd3TjllX0pqUC1VZjhkRm5saThlQnhkb3JzUFVFemdpbm43M1hPakxoX2FTeXBxcm92TDItbm5fTlV4aEJJUDNwLU1TU1A30gFsQVVfeXFMT2gtVzRiakNab1ZHTzJlaFRBaFlNMmVnd0UwYllBU0dYcGk0aXQzdjlabl9WYUtaOHFZUUhKOVN5WVdVd252aVFOaV9XYThIQ1BTc2ZzS0hfVkhqSWpFcnhfUjR1MnFPa3FMdk1w?oc=5" target="_blank" rel="noopener noreferrer">현대백화점그룹, 홈쇼핑지주 출범…지배구조 개편 막바지</a>
+          <p class="s-meta"><span class="s-src">블로터</span><span class="s-dot">·</span><time>12/14 14:36</time><span class="s-dot">·</span><span class="s-kw">현대백화점</span><span class="s-dot">·</span><span class="s-media">3개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBhY1Z2bV9rT0hlLXlqSWlYVkYxZ09Ec1VXNkd3TjllX0pqUC1VZjhkRm5saThlQnhkb3JzUFVFemdpbm43M1hPakxoX2FTeXBxcm92TDItbm5fTlV4aEJJUDNwLU1TU1A30gFsQVVfeXFMT2gtVzRiakNab1ZHTzJlaFRBaFlNMmVnd0UwYllBU0dYcGk0aXQzdjlabl9WYUtaOHFZUUhKOVN5WVdVd252aVFOaV9XYThIQ1BTc2ZzS0hfVkhqSWpFcnhfUjR1MnFPa3FMdk1w?oc=5" target="_blank" rel="noopener noreferrer">블로터</a><a class="outlet" href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBVS1RlV0VwcURfeURZZHk5S1dCWEcyTGJ1QWRuejdsUm9nVXdVM0NfUXNMTWkybF9pZEc0cTRVZGxGSjhtenU0cHdud21kTUpTREJ6d3ZwQzFSMHhlM2xnMmpUdTFEekhlOFJTQVJrWEltUDEx?oc=5" target="_blank" rel="noopener noreferrer">파이낸셜포스트</a><a class="outlet" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxOdkFfNUJwM2hWNkZNNDFabWhJdFMxQWRjRy0wMlU5OXFpdGhFbVQtT05jMkIwQzdWLXZZLXRiSGdNMkJ1djFmb0xxaFlYMElDZFBYbnN1YUtTUzFMaEFNaUhWTmJEc3l2MzhzVEJody1XWTRlV0cwUDBrTm52VmhaN2tJcThINmtOcl9GOC1MSDVROS1DRFE?oc=5" target="_blank" rel="noopener noreferrer">데일리바이트</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1YVpwaHdBMzF6WHRrVFlzQVJST3BlM2t6c0hFTmFTVHhBc0h1SGVQTnJKbFBxckZnX0pMRkR5Y1pvNE9TZVVRSVI1Q3dWX0RKTVhNVl9QQVp5TE8z?oc=5" target="_blank" rel="noopener noreferrer">[르포] 무신사 &#x27;환승 마케팅&#x27; 시끌...&quot;올리브영 백 가져오면 15만원&quot;</a>
+          <p class="s-meta"><span class="s-src">뉴스핌</span><span class="s-dot">·</span><time>12/14 14:20</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-media">4개 매체</span></p>
+          <p class="s-desc">[서울=뉴스핌] 김정인 기자 = &quot;환승 완료되셨습니다.&quot;14일 오전 서울 마포구 무신사 뷰티 홍대점. 고객이 올리브영 리유저블백을 건네자 역장 역할을 맡은 직원이 화장품으로 채워진 코랄색 무신사 뷰티 가방을 내밀었다. 지하철 환승역을 본뜬 행사 공간에는</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1YVpwaHdBMzF6WHRrVFlzQVJST3BlM2t6c0hFTmFTVHhBc0h1SGVQTnJKbFBxckZnX0pMRkR5Y1pvNE9TZVVRSVI1Q3dWX0RKTVhNVl9QQVp5TE8z?oc=5" target="_blank" rel="noopener noreferrer">뉴스핌</a><a class="outlet" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE1TRDBMYzdtTmo3U2JSMTRlY2thalhFa3N3c0VlMTFiR1pGY1VWZ2REekFmMmVXb3lJamhROFF2eHRaWmRZNE1oOHRKaUdJNXlpUVJScml3RXpMYlY5UWFNWWJSSUdGVFc0Q2RHZktLeVFCU2dh?oc=5" target="_blank" rel="noopener noreferrer">연합인포맥스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE9KRkVfOTc4VXdqQ3ZWRmQ5SUd3M0U3VVZpcFVrbzVrUXp6N2FNd01RRDlMZVB3Y2NXdGlocnhHQkRCeFloelVVdG93dmdCX1F3aUpnWV9Xbw?oc=5" target="_blank" rel="noopener noreferrer">허프포스트코리아</a><a class="outlet" href="https://news.google.com/rss/articles/CBMifEFVX3lxTE1BODN1VWhhRlBTdVI4M2N1WXpkaHNlazNxVnBDOWV4eF9aYlNGWFdhZGJJOFRKQWhnMUdILXpoTW5xVnZsX2xIM3pRRWVmX200UjdZVlZUSHF0MURZcHRSZlJiNE1HSjFuT1lXaWJZcjI1SmZiMU80eURpc1E?oc=5" target="_blank" rel="noopener noreferrer">빅데이터뉴스</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE9nRGNIMTl3U0VRTjJDMXFyTS1pdmpnSnpLRkxYcjZUejZqTXRCVUE0TVJpaGRBRFQ2LWd4ZWFkZXNXR0pzRi1KQ1RhWjAwVmtfLUd0c1Zn?oc=5" target="_blank" rel="noopener noreferrer">“올리브영 가방 들고오세요”…바로 옆에서 고객 쟁탈 나선 무신사 [현장]</a>
+          <p class="s-meta"><span class="s-src">매일경제</span><span class="s-dot">·</span><time>12/14 13:53</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE4yZ0ZjRVlQZE1pLUpWbW15Skl2NkxjZGt2eWZfcG15MnZRTklQcHBId2lXY0tYZTd5ZUVDRFpxN3lWc3M5MkNhbWtTSllmbHM?oc=5" target="_blank" rel="noopener noreferrer">무신사 올리브영 찐인가봐요 - 마케팅 - 정보공유</a>
+          <p class="s-meta"><span class="s-src">아이보스</span><span class="s-dot">·</span><time>12/14 12:30</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5zSnh1dUhyYTJneVhHRndLU2ZVRmRGeXZqZGFaTmh0bjU2b2EwQkxRMk9sWG1xYjJqcGlHZGltUUFaalRnTGJVTUh0RDgyc0ZHV2ZYdHJxV2tBRXRUcHF3bUZfcw?oc=5" target="_blank" rel="noopener noreferrer">올리브영 가방 들고 무신사 오픈런…‘갈아타영’으로 번진 뷰티 전쟁 [현장+]</a>
+          <p class="s-meta"><span class="s-src">쿠키뉴스</span><span class="s-dot">·</span><time>12/14 11:45</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-media">3개 매체</span></p>
+          <p class="s-desc">“사실 소비자 입장에서는 가격이 제일 중요하죠.” 14일 오전 무신사 뷰티 홍대점. 개점을 기다리는 소비자들의 손에는 무신사가 아닌 경쟁사 CJ올리</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5zSnh1dUhyYTJneVhHRndLU2ZVRmRGeXZqZGFaTmh0bjU2b2EwQkxRMk9sWG1xYjJqcGlHZGltUUFaalRnTGJVTUh0RDgyc0ZHV2ZYdHJxV2tBRXRUcHF3bUZfcw?oc=5" target="_blank" rel="noopener noreferrer">쿠키뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE01RUlyOEs1b2dHTWl3SmV3MGFUSEVlRXFfdU9QYVVlRmhKMnphRmdDbUFHX01XVjc3QUYtNjlFWE5YcnZOTmVBLXRpVlRuZV85M0RHek1XZXY2Smh1TG43VkV6cEM5bVRCZEJycjdB?oc=5" target="_blank" rel="noopener noreferrer">아시아투데이</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ZWGZqcFZfNVRsakNOa3p0S2JqU0hKTHlKZHZibVFLRW5pa0c2eEtURF9kQU1yLUo5N3QzNkN1OE1Vbno4UnNUT2RLbE5jRUtyMFI2akw5UkFQUXJXSGt2VA?oc=5" target="_blank" rel="noopener noreferrer">아시아경제</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9sdHFWbUZpY1p3MHRwRTdzbzJfVUMxVWxwdW0ydVh3RmllQkRwN3dJWGd3SkhhUG5UMVhNODhySW9TdXhIcGp4aTBYLWdmQlZWeHNGeTdSN202ZFAyc1RoLUkyVmxzeVZVOHlheQ?oc=5" target="_blank" rel="noopener noreferrer">[굿모닝! 14일 유통가 소식] bhc·GS리테일·현대홈쇼핑·롯데GRS·쿠팡·신세계백화점</a>
+          <p class="s-meta"><span class="s-src">굿모닝경제</span><span class="s-dot">·</span><time>12/14 11:29</time><span class="s-dot">·</span><span class="s-kw">신세계백화점</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFBPTVFjaG5JZFFvSTIyY2JYVXgxY2tlVUxEWk9BZG4zNUYzeEdGUEtvVWJDcUpFQU9NZzFqSUNtSVBNR0VXMGNMQjlxamRhcGFjUWpHek1wVzRhUDg2cTN3UtIBeEFVX3lxTE1ZamdQTGpkZXVBX2V0dkNRYXhlXzR3Q2F4YjZraTdnaUNmMWdCeTlpMHNqbjZjNzU3VVBzTzhEY0dmNVhxN0RXTEQtTjZQaFlNQzFQTHo5Z1JmS2FrMjVNM0daR2E2b1hLU3czTDE1eHpfVFdDYy00Yg?oc=5" target="_blank" rel="noopener noreferrer">[현장] &quot;CJ올리브영에서 무신사로 환승&quot;…밤샘 대기까지 등장한 뷰티 경쟁</a>
+          <p class="s-meta"><span class="s-src">뉴시스</span><span class="s-dot">·</span><time>12/14 11:23</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-media">24개 매체</span></p>
+          <p class="s-desc">[서울=뉴시스]동효정 기자 = &quot;고객님 환승 완료됐습니다.&quot;14일 오전 서울 마포구에 위치한 무신사 뷰티 홍대점. CJ올리브영 리유저블백을 들고 매장을 찾은 고객들이 무신사 뷰티 환승백을 받아 들며 웃었다. 매장 앞에는 이벤트 참여를 기다리는 고객들은 간이의자까지 직접 마련하며 대기를 이어갔다. 경쟁사인 올리브영의 상징적인 쇼핑백을 무신사 매장으로 가져오면..</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFBPTVFjaG5JZFFvSTIyY2JYVXgxY2tlVUxEWk9BZG4zNUYzeEdGUEtvVWJDcUpFQU9NZzFqSUNtSVBNR0VXMGNMQjlxamRhcGFjUWpHek1wVzRhUDg2cTN3UtIBeEFVX3lxTE1ZamdQTGpkZXVBX2V0dkNRYXhlXzR3Q2F4YjZraTdnaUNmMWdCeTlpMHNqbjZjNzU3VVBzTzhEY0dmNVhxN0RXTEQtTjZQaFlNQzFQTHo5Z1JmS2FrMjVNM0daR2E2b1hLU3czTDE1eHpfVFdDYy00Yg?oc=5" target="_blank" rel="noopener noreferrer">뉴시스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5pM28yVEF3QTE3SzFEMk91VjNzYVpMc2doZDRDMm04TWlJNVlKVDRHUElQWjIwa1ZDYVRpa3E5NlowdGlaODZES1J1TQ?oc=5" target="_blank" rel="noopener noreferrer">아이뉴스24</a><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE42cmhjT2dMX1ZndFBvTE9TdGtwdDVGZURiZlZQRFkyQ3l3WWdDaVJSbmtxNGFuVzdhVUE5bGZpb1Q1MUlCeUtSRERaaFFNSXhqWXZaYTI4UlB5dkFWdkhXa0M5bUNWbFBaY0ZrQVUwME7SAXRBVV95cUxPZnk5akVrRDJRX3BVV3hrQWdwb0ZIY1ZQcEYtQnBrUVEzdmFyNG1oN1FDYy1OVzZ4VTdnaDVOajQxbkVhRVY3ZHdCQmhpWDVLOWhTSk1mNkZfTUY1ZEQ0Y3dLMjRIRktVQ3NqeDcydURpcTFZdg?oc=5" target="_blank" rel="noopener noreferrer">뉴스워커</a><a class="outlet" href="https://www.newsworker.co.kr/news/articleView.html?idxno=519578" target="_blank" rel="noopener noreferrer">newsworker.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxQQUE0c3d0NzNxZ0gxREhOZzRZVkM5UE9LQ3J2cUV5bHRGbXV5cTMwSm92cGFEOWR0VEl3Q0tVbmk2TjEzdHdFbDNhQjZuZmM2NTQ4SWVkRlZYVVNKZXZVZ0FMTzBMNTIwc0JvVms1WWVwR09IVzBwcTFTbHBmVDdYMndiblh2YXF5LVHSAZ4BQVVfeXFMTlpDejBwWlNia21iZVB6b2g1NnRRUWJPRXlwV0NEUHhGbXJMemRGVkh4SENSa0ZqelVDX2hRT1N3bDRaNFlDc1BORC0yUktaaHBsa3lYbWJWc3NqeVFuNDV3RGdvZE4tbWFWOFQxTDV3bFktYjFvUEwxQnZKZGh0WU5tMThTMTVwdENob1h4Q0RpdF9IRFhET3NSN1dtMlE?oc=5" target="_blank" rel="noopener noreferrer">Chosunbiz</a><a class="outlet" href="https://www.greened.kr/news/articleView.html?idxno=357408" target="_blank" rel="noopener noreferrer">greened.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE85cmFZcmJOYmc2eS0ySkZmOTNNVTFtc05PS2RoRzNPdy1nMnJ6a09wUE9rOThjd1pVQ0FtbGJTbHRzb1pRZHR6dDlwWG85d2VISF9aYmxPcDJ1TkZZQkI2ZlZxTGNSLTZG?oc=5" target="_blank" rel="noopener noreferrer">녹색경제신문</a><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5oWE1xYU9lR2tWRzRXaFFJYnFjd182XzdZZS1ub21FT1BkWm54cEVaUUtiaG9zanR4SmhGV0ctUlp2M25Cc2thSFRWWWxjRXRjV1pMemItWWFCaFhyb2lxQnU2WlpkTHRMOXhFVEtSLU4?oc=5" target="_blank" rel="noopener noreferrer">코리아리포트</a><a class="outlet" href="https://www.koreareport.co.kr/news/articleView.html?idxno=55911" target="_blank" rel="noopener noreferrer">koreareport.co.kr</a><a class="outlet" href="https://www.mt.co.kr/living/2026/12/14/2026121416103846380" target="_blank" rel="noopener noreferrer">머니투데이</a><a class="outlet" href="https://www.donga.com/news/Economy/article/all/20261214/135197653/2" target="_blank" rel="noopener noreferrer">동아일보</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBTU1MyNzRlem5FQk4yMHhuaWhhcWlrX2hNbFYzeGRhLUR3QzZ2MUNLXzR3NkRGZG9LNGJheC13ODRxeC0yMlR6c0NvbDdDMjRNQlRITjBXMU1Eb0RhaVJsT1hzYXB0ME5qLTVkX09fRDU4d2PSAXdBVV95cUxPSkhaUm00Q3hPN3pzc3FKLW9iU2xUaVhHOGt3US02b1JFN0REQXRiWUVlQ0dIOWI3RnBvaUd4MmZXUng4THBmMk5KbFotcE9mZmxWTGlVSW9uaFZQcm9xY2ZHXzBDY0F4NU5IemVyTGQ2ZXY1QjF3WQ?oc=5" target="_blank" rel="noopener noreferrer">인사이트코리아</a><a class="outlet" href="https://www.insightkorea.co.kr/news/articleView.html?idxno=261293" target="_blank" rel="noopener noreferrer">insightkorea.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBOXzd6S21zc0dseWJxdzhMM2taUVdxdElSZ1VTTDZrcXl1SzJYclRNRUo2Vmw3Q2tUcUU0MjJwNlRiUWxacko3emV1NWlkbHR3S0dOOUxZMDVvT0dTa0Zz?oc=5" target="_blank" rel="noopener noreferrer">MTN 머니투데이방송</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE81OWl4VUFCUFl2cExncmg5ZnpXNERiajFjZmJTMXJLeU1NS1ZrZVF5czZnNmNJOVZxWV9lMzBMNEliVDNpRXR4MDRnRnNKTHphVGFFNFExNXlIcTAyRkVUMlBHcnFHdTVRendydEFB?oc=5" target="_blank" rel="noopener noreferrer">비즈니스플러스</a><a class="outlet" href="https://news.mtn.co.kr/article/2026121416144786845" target="_blank" rel="noopener noreferrer">news.mtn.co.kr</a><a class="outlet" href="https://www.businessplus.kr/news/articleView.html?idxno=121455" target="_blank" rel="noopener noreferrer">businessplus.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1mQjZkWTNKMFRwWDZmVS1SdDctNERBZWE0MDQzcGtteXY2UW5uajNzNFpBX0pnOWhWajFmR0NNanRvNmJ6RVNGdFotOXNCcUxDTm85M1IyME5hNGE0THV0ZEhQeTlCbmRiOGZqMHRoNUk1UUXSAXdBVV95cUxONURqNXNTVHdmUDFvNllsTjRZWG5YS2tkd2FXbWFYMUdraV9LNjYtdmtlVElrdWNWVlh2OU9VcmdEQVVybTQ3R1MwVGtXYTJmSjB3MW40T19BQ2pfbGJaNjBzWjJ2TGxQZE5aVUpySlR5aXNlMlEzQQ?oc=5" target="_blank" rel="noopener noreferrer">여성경제신문</a><a class="outlet" href="https://www.womaneconomy.co.kr/news/articleView.html?idxno=262324" target="_blank" rel="noopener noreferrer">womaneconomy.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5wdk5OMWlPRmJIRjI0WGpySVNuaWdiLXQtVEZaUVVXRk9aZ0FnR2NjSEZ4ZlB1SERQUDlON1lTT3VpcGp4bXdHMUZWUHRoNEg0aVRxNFl3?oc=5" target="_blank" rel="noopener noreferrer">지디넷코리아</a><a class="outlet" href="https://www.news1.kr/industry/distribution/6386497" target="_blank" rel="noopener noreferrer">뉴스1</a><a class="outlet" href="https://news.bizwatch.co.kr/article/consumer/2026/12/14/0023" target="_blank" rel="noopener noreferrer">news.bizwatch.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1idmozTXotQXNjdE84RVpCNm5ZeFRoZXFndEY2dlBpdHFYdHFxNGxZa2hLdlBobmdyaEZ4THgxaE96QmdJeGZIOGNLY1p2aWhyWnhPVURKTWhuOEFRUDhiUFUwTGI5NFJzQ1ViVg?oc=5" target="_blank" rel="noopener noreferrer">비즈워치</a><a class="outlet" href="https://www.jasm.co.kr/news/view/328222/?sc=Naver" target="_blank" rel="noopener noreferrer">jasm.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9sS0p1aDBsNDJIdWotRUJ3WUtWcG1ORVJFeW00QzVHdDdobEZKbjAxVWh0X2tpSmprMzZ2eC1hTzRQS2hCX0RuTGt0Y29JRUx5UWtnV2JnOGd3YmRLcW5lY2F6WnFiU1pm?oc=5" target="_blank" rel="noopener noreferrer">신선식품 앞세운 GS25…점포당 매출 1위 굳힌다</a>
+          <p class="s-meta"><span class="s-src">동행일보</span><span class="s-dot">·</span><time>12/14 11:10</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9sS0p1aDBsNDJIdWotRUJ3WUtWcG1ORVJFeW00QzVHdDdobEZKbjAxVWh0X2tpSmprMzZ2eC1hTzRQS2hCX0RuTGt0Y29JRUx5UWtnV2JnOGd3YmRLcW5lY2F6WnFiU1pm?oc=5" target="_blank" rel="noopener noreferrer">동행일보</a><a class="outlet" href="https://www.sidae.com/article/2026121410383071469" target="_blank" rel="noopener noreferrer">sidae.com</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBLMmFUOC1fUnMzdjRiMDUwR085dXNGR2tkbUpYVlNWR1A5VEY1aHg3TGR4RWJqZHdPZUxQTFBNZ1Q5OFdFUU1rVGZkU1pSdnlNaW5MRmFaeDBaQ0N3OU1RMXpTOVdtQ3pfek0zeUJoQ2hWdl9Z?oc=5" target="_blank" rel="noopener noreferrer">“올리브영 다음은 약국” K-뷰티 타고 ‘진화’</a>
+          <p class="s-meta"><span class="s-src">비즈한국</span><span class="s-dot">·</span><time>12/14 10:52</time><span class="s-dot">·</span><span class="s-kw">올리브영</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">K-뷰티 열풍을 타고 올리브영을 넘어 약국이 외국인 관광객의 새로운 화장품 쇼핑 명소로 급부상하고 있습니다. 약사와의 전문적인 피부 상담과 맞춤형 제품 추천을 선호하는 외국인 수요가 늘면서, 약국들이 외국어 대응과 체험형 공간을 앞세워 매출 성장을 이끌고 있습니다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ONG1KOUFPdFZWTFotX3pFR1VlakxIYVVfVnY5RHFSc0drQnF6cUNJT3dzeWpobG5NWVg3ZDhZZG1WWHFyNmJWdXZSQ3Vib2FyZ1EwaEU4VHRwZw?oc=5" target="_blank" rel="noopener noreferrer">방문객 45%·객단가 14% 높아···GS25 ‘신선강화형 매장’ 매출 1조원 돌파</a>
+          <p class="s-meta"><span class="s-src">경향신문</span><span class="s-dot">·</span><time>12/14 09:19</time><span class="s-dot">·</span><span class="s-kw">GS25</span><span class="s-dot">·</span><span class="s-media">41개 매체</span></p>
+          <p class="s-desc">GS리테일이 운영하는 편의점 GS25는 신선식품 구색을 늘린 &#x27;신선강화형 매장&#x27;의 올해 1월1일부터 이달 10일까지 합산 매출이 1조원을 넘었다고 14일 밝혔다. GS25는 내년까지 신선강화형 매장을 1500곳 이상으로 늘리고 연간 합산 매출을 1조5000억원으로 키울 계획이다. GS25는 신선강화형 매장의 연매출 1조원 돌파 등을 기념해 오는 22일까지 딸기, 밀감, 연어, 신선란 등 총…</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ONG1KOUFPdFZWTFotX3pFR1VlakxIYVVfVnY5RHFSc0drQnF6cUNJT3dzeWpobG5NWVg3ZDhZZG1WWHFyNmJWdXZSQ3Vib2FyZ1EwaEU4VHRwZw?oc=5" target="_blank" rel="noopener noreferrer">경향신문</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFA1a0xfc0NOMVNnSF9wZ1ZQNFV2UmVsWkFkVnpLTXVBNHdYV3Q1YlVlWkw1Y1FXVkotYXc3VmNBaHlIVzRDcGk4REt1S2RyZkdBcnhtSjBn?oc=5" target="_blank" rel="noopener noreferrer">지디넷코리아</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5aRXZXb3o1a1ZWb0NOcTQwWXF2MHVWY1pvbVFoNFVkZUJGVmU0WFl0QXJZTk5PRFM5cUtCNVJ5aldGcHA5S0pwZWY0amFXRWdyVVVBb3ZmVDZNX3NySWppMmEweW1MV0dLb0E?oc=5" target="_blank" rel="noopener noreferrer">한국면세뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE95RDdtV0ViSkJhVlhNX3k2OE1oMmsxdDFVMHdQN0x4RGJrQmZuZ1pJY3Q0YnJXM3pzQkJ6VkpPUUdkTmRTeWI1a0x3SF9oelFKUG9NYjlpN2pHNXRseWVnd2JPQ1RYMlMzOGdR0gFvQVVfeXFMTnF3MUdWbEpRVTlFdkVycktfRXllMnV5QklRTWRkQ0p5UkhJZVRnN3lZeUV3Qmt0VmQyazAzeWdJRXl3OGV2RXE2akIxMTFnZWN4NnpNSUoxWlZnaHhPT0Q1MGFMOTQ1UFQ5WmVHNHpV?oc=5" target="_blank" rel="noopener noreferrer">뉴스로드</a><a class="outlet" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNczJ4NkFaN3J3MC1uMzFjOGZ3VXNoNnh3Tk1OaW43RUZwVGszWHBCV09MSUd4bklPT05vQ1Q4RTd3cGJldkdlRHNtUGlmeUhDdG9mc2d6WXpVWVhfS0I3WG1aN1NlcEMyT1d1T3NZOTFUR0NPdWZZNjFSd1RxWHRmT9IBgAFBVV95cUxNczJ4NkFaN3J3MC1uMzFjOGZ3VXNoNnh3Tk1OaW43RUZwVGszWHBCV09MSUd4bklPT05vQ1Q4RTd3cGJldkdlRHNtUGlmeUhDdG9mc2d6WXpVWVhfS0I3WG1aN1NlcEMyT1d1T3NZOTFUR0NPdWZZNjFSd1RxWHRmTw?oc=5" target="_blank" rel="noopener noreferrer">뉴데일리 경제</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE4yZUt2dmxENmgtOEtiTDBtM2s3NE53Q3JBWHNXLURDSzBBZkE5NFdmZmREd252bjE3VlE2WVZ4N1IxMVJ1bVJ4VjQxU1FqdTNxTlFsNFI3YU9rN1ViUElaazZyTl8?oc=5" target="_blank" rel="noopener noreferrer">인더뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE4xU3RfWmlZSENaRlg3VnBHdGl5eVgwZ2hkdXJtTU5kMzBkZThxaGd1UG5nQlk5Mkx3VTlETXBmYzFFU21zb1hOV0EzNVdBQTdQeW5FdC1Nc2l1WG1rbEhYd29ZRW9SNGtnUWVTcnRPakpNaG8?oc=5" target="_blank" rel="noopener noreferrer">비즈니스포스트</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sc0oyU3pNRnhBS1lOUXFGNmtVQ2pfa0hrNWNxdFJ2X1lmX2V4RU9UUEwzSE9mLWZMSW44d1l0UGdia3JhRW1fMTdWUkhVVDg1UFo3b3lsU1N4d9IBVEFVX3lxTE5yUkY1TU1NUXc0X01qYmU2djRmNUNWdjBCQTRLSzlGSjFmZnNycnUyUlpRVGJTSTMtRnJCU2hreTU0T253SGYtZnE0bTZwa05iVjROeA?oc=5" target="_blank" rel="noopener noreferrer">더팩트</a><a class="outlet" href="https://news.tf.co.kr/read/economy/2400529.htm" target="_blank" rel="noopener noreferrer">news.tf.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1UUUM1bF9CdUhveC11cllvTzkxZm0zRklZYzk1LURvU3BseUtaSE1uODVCak5BSWkzVjEzandXdi16a1RMWVJXc1ljaWNmN0RYeG1nRnRwMjVQQTlhOU53bkhwZWVVVHBiZUZPUWZkbk4?oc=5" target="_blank" rel="noopener noreferrer">Investing.com 한국어</a><a class="outlet" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9tVzM3aWpGa3dvMEwxd0VmSGI1c0hOeXFvRjZVQ1hHUlZsY3AxQ3YxMEZRUWxPVDhocFRsMWdIMW00V3dZUnBtOEllcm1vOTB0U05qZVFNS0xTVWhud2JUMzBaMEEwTjQzLU1TMms3dldmTFdQcF9Yaw?oc=5" target="_blank" rel="noopener noreferrer">부산일보</a><a class="outlet" href="http://www.breaknews.com/1259551" target="_blank" rel="noopener noreferrer">breaknews.com</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE01VEhDUDc2a0RWOG8wTzltY0p1M3c1cXU3ekw2dV9ZMkRmRjlVZjhqbFVBSEtGY1FQVWVlQl9rTXBUQW1JOVByalZXdFd4V1NweVHSAVNBVV95cUxPOExYRGZrX1h6Wk9DcmJ6SDZUR2czNnBkUXJzTjBTcnBOU1JzTXVEVWswTTBDampiVS1lRlExcFRpaTdxVi1MMGlObDdqdzVFTnJCMA?oc=5" target="_blank" rel="noopener noreferrer">서울경제</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1TRmFpVXd3eUR0YXRWS0pXaXVDMzdrMFJzVFVRMnRPcFVPd3F2OHVyN2N4V01XRUVvcUFSSk1IQlMwUm54bDFqMEhVOHprcXZTMGNqR08yQ3VyZ0k0LXVMMUJuUklCWWRIQVl3Qg?oc=5" target="_blank" rel="noopener noreferrer">뉴스락</a><a class="outlet" href="http://www.newslock.co.kr/news/articleView.html?idxno=142433" target="_blank" rel="noopener noreferrer">newslock.co.kr</a><a class="outlet" href="https://byline.network/?p=9004111222631804" target="_blank" rel="noopener noreferrer">byline.network</a><a class="outlet" href="https://www.munhwa.com/article/11638449?ref=naver" target="_blank" rel="noopener noreferrer">문화일보</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE8zQkprS1MxZ3AxeE5FZzlmX0lTcm9MeHBTaVZReTNOMUZyNHU2ZllNclBreFJZMVVSUWhpaEVmYWVRUHJ6c2Q5aVNadDAxeWNoWTVWd1h3?oc=5" target="_blank" rel="noopener noreferrer">헤럴드경제</a><a class="outlet" href="http://www.segyebiz.com/newsView/20261214508618?OutUrl=naver" target="_blank" rel="noopener noreferrer">segyebiz.com</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE5HbVdYWG5yREM3ZDFNNDlNeTExMUZMQnQzZDAyeGNjeEdNeF9ZbnZ2V25XUXh3MHowSTB1OU9VZXNnTm1lTXg0TzN2RXU4NWdrQ3dudHlfZE1xcDlDWi1sZHVHdmpoTFJ1UHVGT1V3?oc=5" target="_blank" rel="noopener noreferrer">이투데이</a><a class="outlet" href="https://www.etoday.co.kr/news/view/2660485" target="_blank" rel="noopener noreferrer">etoday.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRUnNCTVFNS0pIRFFsVWJZSDlscjc4RUJmZU1pTW04UXRCc3B6UFJrVHFkVFdZWVdQeGRiSy1mYWlTRDUyZkFia3lRM2VGUWNOdl80TTNodGpmaTVUOUk0YVY1Wll5RlFzUG4zalBhbVXSAXRBVV95cUxNU0xWWDNNYjBqdW14blJkZVFlLWY2UnRSVFV5Yk9BVmdjblFhNXNRQnI1aWpJMnZwMmszR0Z2bVNEdjQ5YnVGN0VmcTY1cjAtMlRjM3J6TXpzMG5NUFlkaC1OR2JUYmVsSUJ2bU9jblpxZ3pBTA?oc=5" target="_blank" rel="noopener noreferrer">주간한국</a><a class="outlet" href="https://weekly.hankooki.com/news/articleView.html?idxno=7198730" target="_blank" rel="noopener noreferrer">weekly.hankooki.com</a><a class="outlet" href="https://www.newsinside.kr/news/articleView.html?idxno=5071576" target="_blank" rel="noopener noreferrer">newsinside.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE96dWs3NGg3WExHQVRYWUVZY2QzcHFPX21EcU1ST1JFdnQ2NHdtMVFjS0xsaGp3Tnd0eVA2MEQ1a2R2NnVZbWhzYlNYU25yOG1SY1g0ZmtrWGJETW5PRGJKYWpzSFFvN0pFN3RWa1YzdzRQdkE?oc=5" target="_blank" rel="noopener noreferrer">대한경제</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBIVHF2dEFiSk9FOHJuRVhLUExVenc3T2hzaU12OVlyRVl0WTJzMmYzeDNhU1dzZGM1Q0RZSGt6U1ZOZzJQZG1KdEdOMEpTX09SN0VRRDEzUFFKOXVBOHptV0VxVU1KSE83WVdmMjAtSDBTc0nSAXNBVV95cUxQSFRxdnRBYkpPRThybkVYS1BMVXp3N09oc2lNdjlZckVZdFkyczJmM3gzYVNXc2RjNUNEWUhrelNWTmcyUGRtSnRHTjBKU19PUjdFUUQxM1BRSjl1QTh6bVdFcVVNSkhPN1lXZjIwLUgwU3NJ?oc=5" target="_blank" rel="noopener noreferrer">한국일보</a><a class="outlet" href="https://www.socialvalue.kr/news/view/1065599350613732" target="_blank" rel="noopener noreferrer">socialvalue.kr</a><a class="outlet" href="https://www.the-today.com/news/articleView.html?idxno=95081" target="_blank" rel="noopener noreferrer">the-today.com</a><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1CY21GNWRGTkU5UkVFU0xwTVQ3MDBQNzJUYkM1YkMtY3RJU0N1UF9UYTJIbTRacXF3MlBldS1GdWNpZDFReGs4Q1VGVXl0UG5XQ0pzTklHZGZ0N29rZm1ndzI5dTNaY3Z6MDk3SEFRVlo?oc=5" target="_blank" rel="noopener noreferrer">비즈트리뷴</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5YaDRERVl0X211MEpvYWxUMkMzWmNuLXNHeHNoQThYRG43WXlVWGhTYnozOGVHdXhuU2dLaC1Wanh1dTVlUkowWmZQVGg4SnlKcHBGVVhn?oc=5" target="_blank" rel="noopener noreferrer">매일경제</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9oY1ozYXctNjNxSTZmaDNObmpkeldYWGMydnpMdkVhLWJoNDJGQ3ZvdHREWkxMMWd6Y3BheEViWGFON0NRelNfTVdYeXVCVkZzOC1wU3o1c3VUNDRYaGJwVkNaYWlFNHpiY1F0Rw?oc=5" target="_blank" rel="noopener noreferrer">미래경제</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aMS04NEtqVUhEN0d2VVZtaFB0VFNseGlrb1BzRno1N0w4UG5UVjNnS0xkWXJfZFNPcDR6WmVUNlJtN1Q0Z0g1TFpxMmNFS3hQZmQ5bVpVd3JJNHcxV1VrUg?oc=5" target="_blank" rel="noopener noreferrer">마이데일리</a><a class="outlet" href="https://www.mydaily.co.kr/page/view/2026121418093119483" target="_blank" rel="noopener noreferrer">mydaily.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9aV0g2U3FrVXBXLV9kR3IxSmhCMUMwaDMtUWJHRHBwdFRZc25YOHIzemlzcnFEcnNKTDJIZ0M2VmJqUk1JYUNTWUtsazNxOTR5bmhrT2k1X210dw?oc=5" target="_blank" rel="noopener noreferrer">파이낸셜뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwMVZRQ1hWNU5BZUNwRnZYQXNTSTVjUkVqTzJtaVZJZ1dTZ0U0SE4zNEFnRGR5bGx3THI3dWluZ3Bnc0lEMFE2UFNzelBVUmc2dUFPT0JORkw1LTZVQ1k0bC1zdVB1S0E?oc=5" target="_blank" rel="noopener noreferrer">씨원뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBqaHFLMUJiOFRNb29fMjdVS0FINnlKYXB3ZmYyeGJuaFFUWnY4RExpcWU1R1JZbFBGRElHZVljTnZyMDQ5SWF0RmZlVk1OR2lxRnFQd3J0M01kQ2lQbFh1bUxSMmJDZ0hPTndGNnBxeDY?oc=5" target="_blank" rel="noopener noreferrer">코리아리포트</a><a class="outlet" href="https://www.woodkorea.co.kr/news/articleView.html?idxno=93192" target="_blank" rel="noopener noreferrer">woodkorea.co.kr</a><a class="outlet" href="https://www.nongmin.com/article/20261214500573" target="_blank" rel="noopener noreferrer">nongmin.com</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sTnpNX1pZLWVJMjFqNXFwUmRQSmM3a1VRUTl6b2IyeTZiUElrWlFoNS1UQXFfYWMxcWRPOEw3eXVtdXFGcDFFVjk2WEdCcEZzazFETXBpOUh5QQ?oc=5" target="_blank" rel="noopener noreferrer">농민신문</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE55azc5REZlcUR3Rkk2NjdmbzIwNGFOcU5OdkJBTUJTbzhjeUxMWl9aYTdoX29CYVdfemRJNHpCUkRsNkdUZVZfa0FSbk53ak1QQ3JJUEQtQ3VNQ296bFVlYVViZTc?oc=5" target="_blank" rel="noopener noreferrer">서울경제TV</a><a class="outlet" href="https://www.sentv.co.kr/article/view/sentv202612150026" target="_blank" rel="noopener noreferrer">sentv.co.kr</a></div>
+        </li>
+        </ol>
+    </section>
+    <section id="g2" class="dept">
+      <h2 class="dept-head"><span class="dept-name">경쟁사</span><span class="dept-count">3건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://www.kado.net/news/articleView.html?idxno=2091443" target="_blank" rel="noopener noreferrer">이라영 &#x27;쇳돌&#x27;, 알라딘 2030 인문대상 1위</a>
+          <p class="s-meta"><span class="s-src">kado.net</span><span class="s-dot">·</span><time>12/14 20:39</time><span class="s-dot">·</span><span class="s-kw">알라딘</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">양양 출신 이라영 작가의 저서 ‘쇳돌’이 출판계에 화제를 불러 일으키고 있다. 인터넷 서점 알라딘은 최근 ‘2030 인문대상’ 수상작을 발표했다. 20·30대 작</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://biz.chosun.com/it-science/ict/2026/12/14/RLWN5BQJMBCZLDRR2JU2NCM65M/?utm_source=naver&amp;utm_medium=original&amp;utm_campaign=biz" target="_blank" rel="noopener noreferrer">밀리의서재, 데이원컴퍼니와 맞손…독서·직무교육 결합 구독 상품 출시</a>
+          <p class="s-meta"><span class="s-src">조선일보</span><span class="s-dot">·</span><time>12/14 09:58</time><span class="s-dot">·</span><span class="s-kw">밀리의서재</span><span class="s-dot">·</span><span class="s-media">16개 매체</span></p>
+          <p class="s-desc">kt 밀리의서재가 성인 교육 콘텐츠 회사 데이원컴퍼니와 전략적 업무협약(MOU)을 체결했다고 14일 밝혔다. 밀리의서재는 추후 데이원컴퍼니의 교육 서비스인 ‘패스트캠퍼스’와 자사 1년 구독권을 결합한 상품을 선보인다.</p>
+          <div class="outlets"><a class="outlet" href="https://biz.chosun.com/it-science/ict/2026/12/14/RLWN5BQJMBCZLDRR2JU2NCM65M/?utm_source=naver&amp;utm_medium=original&amp;utm_campaign=biz" target="_blank" rel="noopener noreferrer">조선일보</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE5QQjE4aXBhMGFhb3NPb1J2WThwTUFnNUJ3bUtkbVpNbHNtZWRBVHlpSWZkLUpLSkptLUhPWElib1AwRHhxUHBKenpMT3lCV2NCRURPTw?oc=5" target="_blank" rel="noopener noreferrer">이투데이</a><a class="outlet" href="https://www.etoday.co.kr/news/view/2660343" target="_blank" rel="noopener noreferrer">etoday.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxQSFh4dnNHTkFhWXBiZVdqcm1xTVRnNU1NRWFjaGxNMXRTU1dDRHV2Rk9qbUs4cDRrd2dLWFA2LUtPc0F0SjRmQnpqd3dMRGJnTHRzSHR1UWVqbk14QVBaekFuaGJyVUV4cXlrZDJZRUFCaVh4SWFncGFZc3VVQzFYd1pn0gGWAUFVX3lxTE9hYWV3QVFlY1E3alZwYzNWZmJBZVZsd21yaU1qd0RubXFtWlg1VVotcjVIU1R1RkMzX3NSVmxqS191VUU5X2lDRlBwSnZjSW1vNnV1Vi1SbktEVUExbkxoMTN3UHR0T0l3alBqRjV1YTJmWTVOVkxkbHJtQmhVQlFNT0pCbVB6WXM2MDg0Tk5PUkludFdJQQ?oc=5" target="_blank" rel="noopener noreferrer">Chosunbiz</a><a class="outlet" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBBeGN6MzVwWm9McVo3bVZ3Q3A0NzZKOGM3SzVyNDdWejRYVl9vNXdfSGNtaFp1S25lVU5NTGlpTmlTbXZvQ2tzNnRqek0xTVNYQlcteXcwdjVlMExOc1NsdGFleHBwbzZ5U1dJd2dEY9IBc0FVX3lxTE9wcm9wUzVfSzN3Vl8yYkVtM2s4Y3lsOEZ2S250SlVFUy10TGFPR1VYb3NiaU55N3hBXzB1cXBVTW10eTk4MXk0RzRCeEpWTEc3YUlfejhNV1VUS0tXMy1vYlIzclE4bDB5X2tndjBvNDk1blE?oc=5" target="_blank" rel="noopener noreferrer">데일리포스트</a><a class="outlet" href="https://news.google.com/rss/articles/CBMickFVX3lxTFBDOFBzZ1Mxdkw2TFZZQTVkVW5QMWF5ZGRqMjVFY0JVTENzN2xQaUlUR1lVS1BYVnYybHVpcUsxM1JndU4waFJvOGlya1VsRkxjdmN4NkREaVpDWDZfV1ZIRU5oV0NPWTJzNWwyQTN3T0FPZw?oc=5" target="_blank" rel="noopener noreferrer">디스커버리뉴스(DISCOVERYNEWS)</a><a class="outlet" href="https://www.discoverynews.kr/news/articleView.html?idxno=1109663" target="_blank" rel="noopener noreferrer">discoverynews.kr</a><a class="outlet" href="https://www.hankyung.com/article/202612147462i" target="_blank" rel="noopener noreferrer">한국경제</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5ERDVtR1FobjJHaUlSN1RMWHdidDNuVjhUcDRmc0FaR3VrNjluVWVJbGR4c3ZZdEpTZlVHd21IUGRkcWNWN1Y5OXFYQUt1N0p0Qk9fbFR1WU1VUlFiSXlmUjVtZVJLN3ZQVGZLQg?oc=5" target="_blank" rel="noopener noreferrer">워크투데이</a><a class="outlet" href="http://www.worktoday.co.kr/news/articleView.html?idxno=93762" target="_blank" rel="noopener noreferrer">worktoday.co.kr</a><a class="outlet" href="https://www.venturesquare.net/1137020/" target="_blank" rel="noopener noreferrer">venturesquare.net</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxQOXNqbEhyUUlzczNQUE9GZVF5ZmYzSWxpdjg2blFicVp2MmpFVnBfWEdmNjhfdDJBVDBVWWFBY3BoUmNqRnZ0bjlJQ09YLWppckVKdVVhSGRSU0pBU2dRRFJLM2trb2Qyek1pZ2l3aHlQaWZtM28xQXJQU0ZvT3Jqc3pqNVNXSUFyT2c?oc=5" target="_blank" rel="noopener noreferrer">미디어원</a><a class="outlet" href="https://news.google.com/rss/articles/CBMia0FVX3lxTFBLdm44MzBSaXpwdEVIc1lZbzZwTzl0MkpFT0RyQ09UdVJyLUo0enVyX2JFM2xxMy1tczdVeUR1NmxfUjVWNUF4LUpkbkhZMjJtRk1JZmwyRU5mcUpzd1ZzU3ozYngtU2wzMDVr?oc=5" target="_blank" rel="noopener noreferrer">파이낸셜신문</a><a class="outlet" href="http://www.efnews.co.kr/news/articleView.html?idxno=134783" target="_blank" rel="noopener noreferrer">efnews.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQdVg2TDgyRHU5MkJsZVZVTTJCSVVQaFV1cGZxbnJhcHREeEdDZ1U1WWRNRTVRNnVxdHpNeEhTMEsyek9ZX3NGZkp0SVVtby02eE1EU0ZSOXNpWXBRT0VyVGdZanUzc2NzVjF2eVplN1M2SzAtZ0haMFlQUGhCamYzQQ?oc=5" target="_blank" rel="noopener noreferrer">이데일리</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE55VElPVS14eFVqcVNWVUpHNEtDendKaFAzVTNFN1hoR3BjZ0tkNEl4dWRJeC00dktrUnlDY1JRUjlRWk45OEk1NjFrU2RXQWM0aG53?oc=5" target="_blank" rel="noopener noreferrer">유스연합</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.hankyung.com/article/202612147609i" target="_blank" rel="noopener noreferrer">데이원컴퍼니, kt 밀리의서재와 업무협약 체결</a>
+          <p class="s-meta"><span class="s-src">한국경제</span><span class="s-dot">·</span><time>12/14 09:28</time><span class="s-dot">·</span><span class="s-kw">밀리의서재</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">데이원컴퍼니, kt 밀리의서재와 업무협약 체결, 이정선 기자, 경제</p>
+        </li>
+        </ol>
+    </section>
+    <section id="g3" class="dept">
+      <h2 class="dept-head"><span class="dept-name">자사·주주사</span><span class="dept-count">15건</span></h2>
+        <ol class="stories">
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBJNUxnakN5TlI0dEtoYnBEZUl5b2RoOVlka0NfUGsyQjdyT0RVV2l0YjdXclJHUFpUWmVuYWZ2VENHQmg2bHdFV1kwOEE2ZGg3V3NQcmFqN3o2TnFrOVhEVjBLT0Q3aVpGTEE?oc=5" target="_blank" rel="noopener noreferrer">[브랜드 인사이트] 교보생명, 교육으로 일으킨 희망… 사람 중심 금융으로 미래를 열다</a>
+          <p class="s-meta"><span class="s-src">천지일보</span><span class="s-dot">·</span><time>12/15 07:00</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1YWVc3dGVkUFNtdThZczVpYXphLXRHdklJMG9TakxDYmJFR0lXU19scXVra3RselJSRXEzbkJDT3o4MHFkLTdZejRqWktsajVFa2Q3eVVQU0ljNjRVa3p6ZFFEWXV6Q1A3Y1ZKdkxaOA?oc=5" target="_blank" rel="noopener noreferrer">[11월 생보사 GA M/S] 미래에셋금융서비스…KB라이프 6계단 뛰어 1위 탈환, 교보생명 2위 도약</a>
+          <p class="s-meta"><span class="s-src">보험저널</span><span class="s-dot">·</span><time>12/15 06:20</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE16cGdsZkRNbmFWUnVNVTNLbjFYRGUwR0lGYlhJYi00cHpuYzBrQjNweEJadWNZLTZKMGxkUVB1N2N4WmNfd1dRNVEtZFJqak50cndsYnEtM1hvald2WWtfZUNodVpQLTdXdF8xQUQ4U2prRTFRTGlldg?oc=5" target="_blank" rel="noopener noreferrer">가나아트·교보문고·사운드챔버·솔닥 품은 4세대 특화 단지</a>
+          <p class="s-meta"><span class="s-src">서울신문</span><span class="s-dot">·</span><time>12/15 00:57</time><span class="s-dot">·</span><span class="s-kw">교보문고</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">GS건설이 경기 안산시 상록구 성포동 옛 홈플러스 부지에 아르뮤제자이를 분양 중이다. 지하 6층~지상 49층, 6개동, 총 1354가구 규모이며 아파트는 전용 84·99·104㎡ 중심이다. 가나아트 협업 전시, 사운드챔버, 교보문고 북큐레이션 작은도서관, 솔닥 연계 웰니스 공간도 계획됐다.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://view.asiae.co.kr/article/2026121423551497221" target="_blank" rel="noopener noreferrer">만화책 첫 화 읽게 했더니 매출 24.7% 늘었다…교보문고, 체험형 공간 확...</a>
+          <p class="s-meta"><span class="s-src">아시아경제</span><span class="s-dot">·</span><time>12/14 23:55</time><span class="s-dot">·</span><span class="s-kw">교보문고</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">비닐로 포장된 만화책의 첫 회차를 구매 전 읽어볼 수 있도록 했더니 일주일 만에 만화 분야 매출이 25% 가까이 늘.</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.hankyung.com/article/2026121494741" target="_blank" rel="noopener noreferrer">[인사] 교보생명 ; 현대해상 ; 현대C&amp;R 등</a>
+          <p class="s-meta"><span class="s-src">한국경제</span><span class="s-dot">·</span><time>12/14 18:50</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">[인사] 교보생명 ; 현대해상 ; 현대C&amp;R 등, 사회</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.news2day.co.kr/article/20261214500274" target="_blank" rel="noopener noreferrer">[오늘의 인사 : 12월 14일] 법제처·기상청·교보생명·서울아산병원 外</a>
+          <p class="s-meta"><span class="s-src">news2day.co.kr</span><span class="s-dot">·</span><time>12/14 17:46</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">[뉴스투데이=우현진 기자] ■ 신아일보 ▷ 미디어팀장 이인선 ■ 서울아산병원 ▷ 암병원장 이종원 ▷ 윤리경영실장 장성수 ▷ 진료지원실장 김형렬 ▷ 교육수련실장 홍석경 ▷ 커뮤니케이션실장 안중호 ▷ 가치기반의료실장 사호석 ▷ 아카데미소장 김도훈 ▷ 연구기획관리실장 이은재</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.peoplewatch.co.kr/article/view/ppw202612140015" target="_blank" rel="noopener noreferrer">퇴임 임원 복귀시키고 장남 조직은 확대…신창재, 교보생명 조직 대수술</a>
+          <p class="s-meta"><span class="s-src">peoplewatch.co.kr</span><span class="s-dot">·</span><time>12/14 15:08</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">신창재 교보생명 회장이 기존 임원 16명을 내보내는 대규모 쇄신 인사를 단행하면서도 퇴임했던 임원을 영업조직의 수장으로 다시 복귀시켰다. 조직</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://www.khan.co.kr/article/202612141455001" target="_blank" rel="noopener noreferrer">오늘의 인사-법제처, 교보생명, KBS 외</a>
+          <p class="s-meta"><span class="s-src">경향신문</span><span class="s-dot">·</span><time>12/14 14:55</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+          <p class="s-desc">■법제처 ◇서기관 전보 △행정법제국 이혜경 ■기상청 ◇4급 승진 △기후과학국 해양기상기후과장 나현종 ■교보생명 ◇전무 승진 △준법지원팀장 겸 준법감시인 정홍민 △인력지원실장 겸 노무지원실장 김승원...</p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="http://www.inews24.com/view/2037061" target="_blank" rel="noopener noreferrer">[인사] 교보생명</a>
+          <p class="s-meta"><span class="s-src">아이뉴스24</span><span class="s-dot">·</span><time>12/14 14:18</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-media">29개 매체</span></p>
+          <p class="s-desc">◇경영임원 전무 승진△준법지원팀장 겸 준법감시인 정홍민 △인력지원실장 겸 노무지원실장 김승원◇경영임원 상무 신규 선임△중부권역담당 조홍래 △대구권역담당 정석윤 △보험심사실장 유정구 △소비자보호실장 겸 소 ◇경영임원 전무 승진 △준법지원팀장 겸 준법감시인 정홍민 △인력지원실장 겸 노무지원실장 김승원</p>
+          <div class="outlets"><a class="outlet" href="http://www.inews24.com/view/2037061" target="_blank" rel="noopener noreferrer">아이뉴스24</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBkbDBHc09YYlpETmFqcU1ld0g0Y1Ytck5xMkFPUTNoN3dpNTAwUXZGMFpaWmVJOXdHUTJqd1JWYUFHR0x2LTZoWWhwU3RXUjBEeVJJR1BnM0lvM29oVkVPcVBkZmJuQ3J0aHc?oc=5" target="_blank" rel="noopener noreferrer">비즈월드</a><a class="outlet" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9OUVg5eEFGVnE5WDlNdUFUT1BhSkdPZlQ4WXVrTjBvUnhfUEhFY3dYNmRYYXNyd3FpaTBxdTQ2YlJocUp2Zm1QcFJmdnBDbEtKc01kd1V6UWZuZnZkSW9HenJqdlBMQTNTcndV?oc=5" target="_blank" rel="noopener noreferrer">라이센스뉴스</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE1aeGtxU0U0NTdTY19rMlg2R2I4VUNaN3VIcHVISlk1X2FKd3pMT1dLaUpyVG5seHNiSWdySjdHQ2FnMXFDbGNnSFB6QXlPb2R4WDQ2RA?oc=5" target="_blank" rel="noopener noreferrer">더밸류뉴스</a><a class="outlet" href="https://sateconomy.co.kr/news/view/1065588064357250" target="_blank" rel="noopener noreferrer">sateconomy.co.kr</a><a class="outlet" href="https://www.yna.co.kr/view/AKR20261214107200002?input=1195m" target="_blank" rel="noopener noreferrer">연합뉴스</a><a class="outlet" href="http://www.newscape.co.kr/news/articleView.html?idxno=126522" target="_blank" rel="noopener noreferrer">newscape.co.kr</a><a class="outlet" href="https://www.etnews.com/20261214000349" target="_blank" rel="noopener noreferrer">전자신문</a><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9UenEwUlRWdkpVUnFxQUlKSURYNzcwN3F0X2o4SllLbVlYSUZwTmNfd0hudGNaaUhFWXZKUGtjQlpmU2N1YklkSUVqaEZuaUpqQ1RtNnVjTHpSR2UteWNSUGlXVlBXc2JCY3dHcEJkRXDSAXRBVV95cUxPN3hEMjQtTTVLVXlyWFp2U0szM2NucWNHQk55V0otRzFLODUxa3BPaDZKbk1qdEZMQjkzQ1MwR3M0NlVTMUpETXdhVHZMX3RwSVNQQkJaYmRZQ2JtM242bkN2eUFxTTFLMTZSU2NVUEhNZWdNeQ?oc=5" target="_blank" rel="noopener noreferrer">IT조선</a><a class="outlet" href="https://economist.co.kr/article/view/ecn202612140021" target="_blank" rel="noopener noreferrer">economist.co.kr</a><a class="outlet" href="https://www.globalepic.co.kr/view.php?ud=2026121414543671567cc35ccc5c_29" target="_blank" rel="noopener noreferrer">globalepic.co.kr</a><a class="outlet" href="https://www.asiaa.co.kr/news/articleView.html?idxno=275917" target="_blank" rel="noopener noreferrer">asiaa.co.kr</a><a class="outlet" href="https://news.tf.co.kr/read/economy/2400788.htm" target="_blank" rel="noopener noreferrer">news.tf.co.kr</a><a class="outlet" href="https://www.public25.com/news/articleView.html?idxno=60238" target="_blank" rel="noopener noreferrer">public25.com</a><a class="outlet" href="https://www.mt.co.kr/society/2026/12/14/2026121415150219465" target="_blank" rel="noopener noreferrer">머니투데이</a><a class="outlet" href="https://news.dealsitetv.com/articles/180017" target="_blank" rel="noopener noreferrer">news.dealsitetv.com</a><a class="outlet" href="https://www.mediapen.com/news/view/1144646" target="_blank" rel="noopener noreferrer">mediapen.com</a><a class="outlet" href="https://www.inthenews.co.kr/news/article.html?no=95909" target="_blank" rel="noopener noreferrer">inthenews.co.kr</a><a class="outlet" href="https://www.dailybrief.co.kr/news/articleView.html?idxno=7585" target="_blank" rel="noopener noreferrer">dailybrief.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5WdTRoekwtWjJGaEszcnFSQlNLVWU2VVF4d1NvUm5JTHZxbHF1T25leFp3QmlEUmhpSzdvandVR2szcndidTNKT01CUGFuZncwdWdpeXpQX1BJX2JwZ0JwNHVXaDJrSzhodHJwYw?oc=5" target="_blank" rel="noopener noreferrer">뉴스락</a><a class="outlet" href="http://www.segyebiz.com/newsView/20261214507714?OutUrl=naver" target="_blank" rel="noopener noreferrer">segyebiz.com</a><a class="outlet" href="https://www.sentv.co.kr/article/view/sentv202612140234" target="_blank" rel="noopener noreferrer">sentv.co.kr</a><a class="outlet" href="http://www.paxetv.com/news/articleView.html?idxno=289415" target="_blank" rel="noopener noreferrer">paxetv.com</a><a class="outlet" href="https://www.jeonmae.co.kr/news/articleView.html?idxno=1322368" target="_blank" rel="noopener noreferrer">jeonmae.co.kr</a><a class="outlet" href="https://biz.newdaily.co.kr/site/data/html/2026/12/14/2026121450232.html" target="_blank" rel="noopener noreferrer">biz.newdaily.co.kr</a><a class="outlet" href="https://www.meconomynews.com/news/articleView.html?idxno=204885" target="_blank" rel="noopener noreferrer">meconomynews.com</a><a class="outlet" href="https://www.newspim.com/news/view/20261214001300" target="_blank" rel="noopener noreferrer">뉴스핌</a><a class="outlet" href="https://www.joongang.co.kr/article/25487473" target="_blank" rel="noopener noreferrer">중앙일보</a><a class="outlet" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1UbUE4QTV1QUNCNnZvajJOMWNkM1hiVTZjZWl2ZHNBMUZ4UU5ackxiR2VId0F5X1FhRUtwaTVvOXM3bDEwMGtVUFJTN3BlUF9EM0RDNGwzUkFiMHBvQjl6al9NdDZkZU0tbFRjQTNxd1BjcERlclHSAWZBVV95cUxPT1hvWDFWeGY2VlBkTlFpRFNZcUYzdUw1ejhoTTRZaHpFVkh6aVpEOFo2UWZBbHJIeE54dm9pZXNDV2xVRE9weEp0Q25TdjVYSDYxbFhIREtzc2tGYnJSNHhRelNiZ2c?oc=5" target="_blank" rel="noopener noreferrer">동아일보</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE10T3Z3VTdOWDFQY2RWNVR6WFhJSkdlUTU5VUtBZm9nYTZxaDlGaFNrQUdxM3NQWWo1UUtPUV9lbDZkakx3d0dZRHhxd3lVSjRwRnpkeUk5TExYRl9WbEZNeGZlR1hXOGNuQWlj0gFvQVVfeXFMTkNsMDhrLUQ2UGRKSXRvNDg5WWZlWk93UENPSUROak5qOXV1VmZTZEc5QkJBc2NaeGZIQUVIQlhVRnRLb3VGcHpZSG5FRHZaMlJ1ZTF1QWxEOXFvVnBqdnotRF91TjdOeFYybmlpOUZj?oc=5" target="_blank" rel="noopener noreferrer">[인사] 교보생명 2027년 정기 인사</a>
+          <p class="s-meta"><span class="s-src">한국보험신문</span><span class="s-dot">·</span><time>12/14 14:14</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE10T3Z3VTdOWDFQY2RWNVR6WFhJSkdlUTU5VUtBZm9nYTZxaDlGaFNrQUdxM3NQWWo1UUtPUV9lbDZkakx3d0dZRHhxd3lVSjRwRnpkeUk5TExYRl9WbEZNeGZlR1hXOGNuQWlj0gFvQVVfeXFMTkNsMDhrLUQ2UGRKSXRvNDg5WWZlWk93UENPSUROak5qOXV1VmZTZEc5QkJBc2NaeGZIQUVIQlhVRnRLb3VGcHpZSG5FRHZaMlJ1ZTF1QWxEOXFvVnBqdnotRF91TjdOeFYybmlpOUZj?oc=5" target="_blank" rel="noopener noreferrer">한국보험신문</a><a class="outlet" href="https://www.insnews.co.kr/news/articleView.html?idxno=94392" target="_blank" rel="noopener noreferrer">insnews.co.kr</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1JQUJxUFNwYUE1V1JIbjBtZWVCcFA0US1KbHl6N1lBZVVZNlFOTHlaU3lmSHl6UG5pZnNETmlsakhRUFVJbkF5RElLRVZWbGlkWkQ4emRJNEF6WUREZ2N6YlA1Sm1BS2xxSDdWUHJXTQ?oc=5" target="_blank" rel="noopener noreferrer">[금융-라운지] KB손해보험 / 하나금융그룹 / KB국민은행 / 미래에셋증권 / 우리금융그룹 / 교보생명</a>
+          <p class="s-meta"><span class="s-src">비즈니스리포트</span><span class="s-dot">·</span><time>12/14 13:38</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-single">단일 출처</span></p>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5YaVV3NkpqMHJsNlRPTktmNTBRc1RLS1JuMERXN2c2QzlsYzdjdW9lbzhoaktRT1dTVXBzdFBYd2tBYmZ5elczd2xGLVVjWk54R1owVWp2SU1JZ3JZU3VSakVqSURLVTZa?oc=5" target="_blank" rel="noopener noreferrer">교보생명, 조직 슬림화·임원 세대교체…경영 효율성 제고</a>
+          <p class="s-meta"><span class="s-src">보험매일</span><span class="s-dot">·</span><time>12/14 13:25</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-media">4개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5YaVV3NkpqMHJsNlRPTktmNTBRc1RLS1JuMERXN2c2QzlsYzdjdW9lbzhoaktRT1dTVXBzdFBYd2tBYmZ5elczd2xGLVVjWk54R1owVWp2SU1JZ3JZU3VSakVqSURLVTZa?oc=5" target="_blank" rel="noopener noreferrer">보험매일</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9aRDNzampLSDhRdjdxM21nWFM2U3dqMXRaWk5tLVpleUxJeDF4ZW9VWS1hZEd0YWs3ZEt5ZWpYWTlmc3otU05YTlVab1VnVkFYLTJlOGd5bEs?oc=5" target="_blank" rel="noopener noreferrer">더트래커</a><a class="outlet" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9RN2ZsSFZSVEFNWXVfanpyM3MzMkRVTllqUUp2M19TTlZJdktseUpfOFZlb01WLTkxcHJ4RmxmUmdhTlZYeml5SzBVLWFjQWQ2cGxMVGZTYTVQbE9jMVBpejZ1b2lNUWlF?oc=5" target="_blank" rel="noopener noreferrer">데일리팝</a><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1JcWhCZnVLYjF3eWhqN1RBZTVacXlLMjJMdkUxVVRpR0dLYVVfYlNhS3B1STZycTdCSVpqYjRsVUhlbmZXanQwRy1ydjlVZVhYdzh3M1BfS1Zua3ZCdTRDdW8walJFcjlqclBLRHBqOFM?oc=5" target="_blank" rel="noopener noreferrer">리더스팩트</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5QUDZ6TWJhUDhHZkExS0tMem9CaHU1Y0drWHdtR2wybFh0UnQwQUJjdkROaDVoSWZidG0xZFBLbnBaOHA3NnVoUjVBdXowbFZTa3dXUEUwQ281TVJQaHE1dHVfdnY5US0tVXg0NWk4VFA?oc=5" target="_blank" rel="noopener noreferrer">교보생명, 임원 7명 줄이고 대팀제 도입</a>
+          <p class="s-meta"><span class="s-src">코리아리포트</span><span class="s-dot">·</span><time>12/14 11:54</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-media">4개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5QUDZ6TWJhUDhHZkExS0tMem9CaHU1Y0drWHdtR2wybFh0UnQwQUJjdkROaDVoSWZidG0xZFBLbnBaOHA3NnVoUjVBdXowbFZTa3dXUEUwQ281TVJQaHE1dHVfdnY5US0tVXg0NWk4VFA?oc=5" target="_blank" rel="noopener noreferrer">코리아리포트</a><a class="outlet" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE5tMlFnU0FHVjAxWVdQMDFkMTA5ZW04aTRpdTZPT0NZSGFpUTlMcmU0QjY2aEVnOFY3dzB5Z0ZTdnFvMkg1bmUyQzNvektOY3owcF9JQVNXaDFTaklHSml3ZDczY3hOeVNIX2hDMEpMcw?oc=5" target="_blank" rel="noopener noreferrer">조세일보</a><a class="outlet" href="https://www.getnews.co.kr/news/articleView.html?idxno=890628" target="_blank" rel="noopener noreferrer">getnews.co.kr</a><a class="outlet" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1lNi1IZi1XOGU4bUhZbkZaRGI4RGJ2bVhkcWsxNlc0Y19FSVVHd1BHN0NBSUNkQW1UOWhvZ2hPT1dtWFN5U0RJOTB5MTA5TVNXNF9pWThEdEZCMHJNNnNOUmhPTEo1bmpNUkRITA?oc=5" target="_blank" rel="noopener noreferrer">ER 이코노믹리뷰</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE14OFdrU0lvSG5BdHlHQ1B2MHVYcm5rbkoxN3NlM2s1TTlTVFZ0dEI2bFp2bzV6ekV4MVFYZlBTYm9TZExQVXBYY2NvTmF4VzlxX1BGREtWZGpMaVJXR2RDVDdpWWNWTi02cGNV?oc=5" target="_blank" rel="noopener noreferrer">교보생명, 관계사와 AI 노하우 공유…그룹 차원 AX 본격화</a>
+          <p class="s-meta"><span class="s-src">일간투데이</span><span class="s-dot">·</span><time>12/14 11:18</time><span class="s-dot">·</span><span class="s-kw">교보생명</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE14OFdrU0lvSG5BdHlHQ1B2MHVYcm5rbkoxN3NlM2s1TTlTVFZ0dEI2bFp2bzV6ekV4MVFYZlBTYm9TZExQVXBYY2NvTmF4VzlxX1BGREtWZGpMaVJXR2RDVDdpWWNWTi02cGNV?oc=5" target="_blank" rel="noopener noreferrer">일간투데이</a><a class="outlet" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5LZ2wzVGZaMXNBSnM3dXFQbUZDV243ZlVGcFdaR3lTcF85RjJlZ2oxcDhuOVlEd01NdVRERk4xVDhnVlZTNFliX1B3RmJYemxPM29RbHE3TUhZb2lOOU1jRHpxYlpjeV9wQTRsNWZnUk8yVEXSAXdBVV95cUxNRjF3dVUtbVR4RTRhNFY5ODhELVVkcW5tcnFxdldCMmYtejFPVTdiNHJ0dl9FdDdObmpvcVhLN1RLX0hlUzgxcmlrZ1FMQ1V3cS04Y0wwX3ROS2tyN3lOY0ZTUWhLb0ZHODhPSGN2VXR4akJzYkVCbw?oc=5" target="_blank" rel="noopener noreferrer">인사이트코리아</a></div>
+        </li>
+        <li class="story">
+          <a class="s-title" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBGRl9OdUJUVlpVeUFLTkZFd3daVHNmQUptRlNYbXRkU3A4YTJOUHcycFZTMWxTNEJfbGVHVXhCY0hqUTBKaGRDRWNKbU5iaEp2TFJIdnlQOE82UQ?oc=5" target="_blank" rel="noopener noreferrer">베스트셀러 전시부터 만화 미리보기까지…교보문고, 지점별 특화 공간 운영</a>
+          <p class="s-meta"><span class="s-src">파이낸셜뉴스</span><span class="s-dot">·</span><time>12/14 10:16</time><span class="s-dot">·</span><span class="s-kw">교보문고</span><span class="s-dot">·</span><span class="s-media">2개 매체</span></p>
+          <p class="s-desc">교보문고가 오프라인 서점에 지점별 특화 공간을 잇달아 조성하고 있다. 광화문점에선 연도별 베스트셀러를 돌아보고, 합정점에선 받는 사람의 취향에 맞춰 선물을 고를 수 있다. 대구점은 만화책을 사기 전에 내용을 살펴볼 수 있는 코너를 마련했다.</p>
+          <div class="outlets"><a class="outlet" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBGRl9OdUJUVlpVeUFLTkZFd3daVHNmQUptRlNYbXRkU3A4YTJOUHcycFZTMWxTNEJfbGVHVXhCY0hqUTBKaGRDRWNKbU5iaEp2TFJIdnlQOE82UQ?oc=5" target="_blank" rel="noopener noreferrer">파이낸셜뉴스</a><a class="outlet" href="https://www.news1.kr/life-culture/book/6386667" target="_blank" rel="noopener noreferrer">뉴스1</a></div>
+        </li>
+        </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>본 리포트의 제목·링크·보도시각·출처는 모두 <strong>네이버 뉴스 검색 API · 구글뉴스 RSS</strong>의 원본 데이터이며, 각 기사 <b>요약</b>은 원문 페이지가 제공하는 대표 설명(메타 요약)을 그대로 가져온 것입니다 — 별도의 생성형 요약은 없습니다. 동일 사실을 여러 매체가 보도하면 대표 1건으로 통합해 <b>N개 매체</b> 수와 언론사별 링크 버튼으로 표시했고, 한 매체만 보도한 건은 <b>단일 출처</b>로 표기했습니다.</p>
+    <p class="gen">수집 235건 → 통합 57건 · 제외 506건 · 생성 2026-12-15 09:13 KST</p>
+  </footer>
+</div>
+</body>
+</html>
